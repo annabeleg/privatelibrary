@@ -10,10 +10,10 @@ such as “guest” or “librarian”. Librarians have additional privileges, s
 adding/removing books.
 
 * Book Management: ♥ Add books to the library with the details like title, author, publication date, genre,
-content summary and picture of the book.  + remove books from Library                                                                                                                                                                         ♥ User-provided assessments or reviews for each book, as well as possibility of reservation and lending by user.
+content summary and picture of the book.  + remove books from Library.                                                                                                                                                                       ♥ User-provided assessments or reviews for each book, as well as possibility of reservation and lending by user.
 
 * Library status overview: display a list of all books in the Library
-(and showing which books are currently available, which are lent out, which are reserved)
+(and showing which books are currently available, which are lent out, which are reserved).
 
 * Automatic Notifications: implemented a reminder system for users
-to return borrowed items after a specified period (ex. 1 month)
+to return borrowed items after a specified period (ex. 1 month).
