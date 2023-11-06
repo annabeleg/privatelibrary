@@ -5,6 +5,10 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "LIBRARY_USER")
+@NamedQueries({
+        @NamedQuery(name = "User.findByUsername", query = "SELECT u FROM User u WHERE u.username = :username"),
+        @NamedQuery(name = "User.findById", query = "SELECT u FROM User u WHERE u.userId = :userId")
+})
 public class User {
     @Id
     @GeneratedValue
