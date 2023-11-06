@@ -1,4 +1,4 @@
-package cz.cvut.ear.privatelib.model.roles;
+package cz.cvut.ear.privatelib.model;
 
 import jakarta.persistence.Entity;
 

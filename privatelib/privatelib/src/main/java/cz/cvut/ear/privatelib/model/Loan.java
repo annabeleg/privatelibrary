@@ -1,11 +1,9 @@
-package cz.cvut.ear.privatelib.model.book;
+package cz.cvut.ear.privatelib.model;
 
-import jakarta.persistence.Basic;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.util.Date;
+import java.util.List;
 
 @Entity
 public class Loan {
@@ -15,6 +13,9 @@ public class Loan {
 
     //userId connection
     //list of Books
+    @OneToMany(cascade = CascadeType.MERGE)
+    @JoinColumn(name = "loanId")
+    private List<Book> books;
 
     @Basic(optional = false)
     private Date dueDate;

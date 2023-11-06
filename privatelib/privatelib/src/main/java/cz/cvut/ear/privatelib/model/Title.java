@@ -1,11 +1,13 @@
-package cz.cvut.ear.privatelib.model.book;
+package cz.cvut.ear.privatelib.model;
 
-import jakarta.persistence.Basic;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
+import jakarta.persistence.*;
 
 @Entity
-public class Title {
+public abstract class Title { //main class of Books
+
+    @Id
+    @GeneratedValue
+    private Integer bookId;
 
     @Basic(optional = false)
     @Column(nullable = false)
@@ -21,4 +23,6 @@ public class Title {
     @Basic(optional = false)
     @Column(nullable = false)
     private int publicationYear;
+
+    private Boolean loaned = false;
 }

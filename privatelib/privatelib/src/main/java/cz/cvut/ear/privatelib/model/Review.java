@@ -1,4 +1,4 @@
-package cz.cvut.ear.privatelib.model.book;
+package cz.cvut.ear.privatelib.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
