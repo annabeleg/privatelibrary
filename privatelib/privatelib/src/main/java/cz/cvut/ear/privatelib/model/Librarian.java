@@ -3,7 +3,7 @@ package cz.cvut.ear.privatelib.model;
 import jakarta.persistence.Entity;
 
 @Entity
-public class Librarian {
+public class Librarian extends User {
     /* TO DO LIST:
     public void addBook();
     public void removeBook();

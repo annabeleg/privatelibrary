@@ -47,4 +47,20 @@ public class User {
     }
 
 
+
+    public void register(){}
+
+    public void login(){}
+
+    public void writeReview(){}
+
+    public void rateBook(){}
+
+    public void makeReservation(){}
+
+    public void takeBooksFromReservation(){}
+
+    public void returnsBook(){}
+
+
 }

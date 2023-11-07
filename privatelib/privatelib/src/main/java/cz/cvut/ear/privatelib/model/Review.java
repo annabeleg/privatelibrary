@@ -10,13 +10,15 @@ public class Review {
     @GeneratedValue
     private Integer reviewId;
 
-    @Basic(optional = false)
-    @Column(name ="userId", nullable = false)
-    private Integer userId;
     //хз правильньій ли конекшн
-    @Basic(optional = false)
-    @Column(name ="bookId", nullable = false)
-    private Integer bookId;
+    @OneToOne
+    @JoinTable(name = "user")
+    private User user;
+
+    //хз правильньій ли конекшн
+    @OneToOne
+    @JoinTable(name = "book")
+    private Book book;
 
     @Basic(optional = false)
     @Column(name ="rating", nullable = false)
@@ -34,20 +36,20 @@ public class Review {
         this.reviewId = reviewId;
     }
 
-    public Integer getUserId() {
-        return userId;
+    public User getUser() {
+        return user;
     }
 
-    public void setUserId(Integer userId) {
-        this.userId = userId;
+    public void setUser(User user) {
+        this.user = user;
     }
 
-    public Integer getBookId() {
-        return bookId;
+    public Book getBook() {
+        return book;
     }
 
-    public void setBookId(Integer bookId) {
-        this.bookId = bookId;
+    public void setBook(Book book) {
+        this.book = book;
     }
 
     public Integer getRating() {
