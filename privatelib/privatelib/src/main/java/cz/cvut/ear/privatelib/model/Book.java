@@ -12,11 +12,11 @@ public class Book extends Title {
 
     private Boolean physicallytaken = false;
 
-    @ManyToMany
+    @ManyToMany//почему мени ту мени???
     @JoinTable(name = "book_genre")
     private List<Genre> genries;
 
-    @ManyToMany
+    @ManyToMany//почему мени ту мени???
     @JoinTable(name = "book_author")
     private List<Author> author;
 

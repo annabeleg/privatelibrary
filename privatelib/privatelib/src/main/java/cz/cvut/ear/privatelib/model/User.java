@@ -46,7 +46,5 @@ public class User {
         this.password = password;
     }
 
-    public void encodePassword(PasswordEncoder encoder) {
-        this.password = encoder.encode(password);
-    }
+
 }

@@ -1,11 +1,15 @@
 package cz.cvut.ear.privatelib.model;
 
-import jakarta.persistence.Basic;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
+import jakarta.persistence.*;
 
 @Entity
 public class Author {
+
+
+    @Id
+    @GeneratedValue
+    private Integer authorId;
+
     @Basic(optional = false)
     @Column(nullable = false)
     private String firstName;
@@ -13,4 +17,29 @@ public class Author {
     @Basic(optional = false)
     @Column(nullable = false)
     private String secondName;
+
+
+    public Integer getAuthorId() {
+        return authorId;
+    }
+
+    public void setAuthorId(Integer authorId) {
+        this.authorId = authorId;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getSecondName() {
+        return secondName;
+    }
+
+    public void setSecondName(String secondName) {
+        this.secondName = secondName;
+    }
 }
