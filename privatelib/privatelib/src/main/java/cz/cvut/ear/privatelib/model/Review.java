@@ -2,23 +2,14 @@ package cz.cvut.ear.privatelib.model;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 public class Review {
     //userId connection
-    //bookId connection
     @Id
     @GeneratedValue
     private Integer reviewId;
-
-    //хз правильньій ли конекшн
-    @OneToOne
-    @JoinTable(name = "user")
-    private User user;
-
-    //хз правильньій ли конекшн
-    @OneToOne
-    @JoinTable(name = "book")
-    private Book book;
 
     @Basic(optional = false)
     @Column(name ="rating", nullable = false)
@@ -28,28 +19,27 @@ public class Review {
     @Column(name ="comment", nullable = false)
     private String comment;
 
+    @ManyToMany(mappedBy = "reviews")
+    private List<Title> books;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
+
+    public List<Title> getBooks() {
+        return books;
+    }
+
+    public void setBooks(List<Title> books) {
+        this.books = books;
+    }
     public Integer getReviewId() {
         return reviewId;
     }
 
     public void setReviewId(Integer reviewId) {
         this.reviewId = reviewId;
-    }
-
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
-    }
-
-    public Book getBook() {
-        return book;
-    }
-
-    public void setBook(Book book) {
-        this.book = book;
     }
 
     public Integer getRating() {
@@ -67,4 +57,13 @@ public class Review {
     public void setComment(String comment) {
         this.comment = comment;
     }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
 }

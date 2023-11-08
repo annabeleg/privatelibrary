@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.List;
+
 @Entity
 @Table(name = "LIBRARY_USER")
 @NamedQueries({
@@ -22,6 +24,12 @@ public class User {
     @Basic(optional = false)
     @Column(name ="password", nullable = false)
     private String password;
+
+    @OneToMany(mappedBy = "user")
+    private List<Review> reviews;
+
+    @OneToMany(mappedBy = "user")
+    private List<Reservation> reservations;
 
     public Integer getUserId() {
         return userId;
@@ -46,8 +54,6 @@ public class User {
         this.password = password;
     }
 
-
-
     public void register(){}
 
     public void login(){}
@@ -61,6 +67,11 @@ public class User {
     public void takeBooksFromReservation(){}
 
     public void returnsBook(){}
+    public List<Review> getReviews() {
+        return reviews;
+    }
 
-
+    public void setReviews(List<Review> reviews) {
+        this.reviews = reviews;
+    }
 }

@@ -2,6 +2,8 @@ package cz.cvut.ear.privatelib.model;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 public class Genre {
 
@@ -29,4 +31,14 @@ public class Genre {
         this.genreId = genreId;
     }
 
+    @OneToMany(mappedBy = "genre")
+    private List<Title> books;
+
+    public List<Title> getBooks() {
+        return books;
+    }
+
+    public void setBooks(List<Title> books) {
+        this.books = books;
+    }
 }

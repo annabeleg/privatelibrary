@@ -2,8 +2,10 @@ package cz.cvut.ear.privatelib.model;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
-public abstract class Title { //main class of Books
+public abstract class Title { //main class of Books, represent certain book on the website(in app)
 
     @Id
     @GeneratedValue
@@ -24,5 +26,85 @@ public abstract class Title { //main class of Books
     @Column(nullable = false)
     private int publicationYear;
 
-    private Boolean loaned = false;
+    @ManyToMany
+    @JoinTable(name = "AUTHORS",
+            joinColumns = @JoinColumn(name = "book_id"),
+            inverseJoinColumns = @JoinColumn(name = "author_id"))
+    private List<Author> authors;
+
+    @ManyToOne
+    @JoinColumn(name = "genre_id")
+    private Genre genre;
+
+    @ManyToMany
+    @JoinTable(name = "BOOK_REVIEWS",
+            joinColumns = @JoinColumn(name = "book_id"),
+            inverseJoinColumns = @JoinColumn(name = "review_id"))
+    private List<Review> reviews;
+
+    public Title() {}
+    public Integer getBookId() {
+        return bookId;
+    }
+
+    public void setBookId(Integer bookId) {
+        this.bookId = bookId;
+    }
+
+    public String getNameOfBook() {
+        return nameOfBook;
+    }
+
+    public void setNameOfBook(String nameOfBook) {
+        this.nameOfBook = nameOfBook;
+    }
+
+    public String getDescriptionOfBook() {
+        return descriptionOfBook;
+    }
+
+    public void setDescriptionOfBook(String descriptionOfBook) {
+        this.descriptionOfBook = descriptionOfBook;
+    }
+
+    public String getRatingOfBook() {
+        return ratingOfBook;
+    }
+
+    public void setRatingOfBook(String ratingOfBook) {
+        this.ratingOfBook = ratingOfBook;
+    }
+
+    public int getPublicationYear() {
+        return publicationYear;
+    }
+
+    public void setPublicationYear(int publicationYear) {
+        this.publicationYear = publicationYear;
+    }
+
+
+    public List<Author> getAuthors() {
+        return authors;
+    }
+
+    public void setAuthors(List<Author> authors) {
+        this.authors = authors;
+    }
+
+    public Genre getGenre() {
+        return genre;
+    }
+
+    public void setGenre(Genre genre) {
+        this.genre = genre;
+    }
+    public List<Review> getReviews() {
+        return reviews;
+    }
+
+    public void setReviews(List<Review> reviews) {
+        this.reviews = reviews;
+    }
+
 }

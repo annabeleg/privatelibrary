@@ -2,9 +2,10 @@ package cz.cvut.ear.privatelib.model;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 public class Author {
-
 
     @Id
     @GeneratedValue
@@ -18,6 +19,8 @@ public class Author {
     @Column(nullable = false)
     private String secondName;
 
+    @ManyToMany(mappedBy = "authors")
+    private List<Title> books;
 
     public Integer getAuthorId() {
         return authorId;
@@ -41,5 +44,13 @@ public class Author {
 
     public void setSecondName(String secondName) {
         this.secondName = secondName;
+    }
+
+    public List<Title> getBooks() {
+        return books;
+    }
+
+    public void setBooks(List<Title> books) {
+        this.books = books;
     }
 }

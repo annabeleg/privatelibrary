@@ -15,12 +15,11 @@ public class Reservation {
     //@Column(nullable = false)
     private Boolean approved = false;
 
-    @OneToMany(cascade = CascadeType.MERGE)
-    @JoinColumn(name = "reservationId")
-    private List<Book> books;
-
+    @ManyToOne //???
+    @JoinColumn(name = "book_id")
+    private Book book;
     @ManyToOne
-    @JoinColumn
+    @JoinColumn(name = "user_id")
     private User owner;
 
     public Integer getReservationId() {
@@ -36,14 +35,6 @@ public class Reservation {
 
     public void setApproved(Boolean approved) {
         this.approved = approved;
-    }
-
-    public List<Book> getBooks() {
-        return books;
-    }
-
-    public void setBooks(List<Book> books) {
-        this.books = books;
     }
 
     public User getOwner() {
