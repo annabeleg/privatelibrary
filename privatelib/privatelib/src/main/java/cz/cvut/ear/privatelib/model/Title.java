@@ -21,6 +21,7 @@ public abstract class Title { //main class of Books, represent certain book on t
 
     @Column
     private String ratingOfBook;
+    private int numberOfItems;
 
     @Basic(optional = false)
     @Column(nullable = false)
@@ -35,13 +36,10 @@ public abstract class Title { //main class of Books, represent certain book on t
     @ManyToOne
     @JoinColumn(name = "genre_id")
     private Genre genre;
-
-    @ManyToMany
-    @JoinTable(name = "BOOK_REVIEWS",
-            joinColumns = @JoinColumn(name = "book_id"),
-            inverseJoinColumns = @JoinColumn(name = "review_id"))
+    @OneToMany(mappedBy = "book")
     private List<Review> reviews;
 
+    private Boolean removed = false;
     public Title() {}
     public Integer getBookId() {
         return bookId;
@@ -99,6 +97,7 @@ public abstract class Title { //main class of Books, represent certain book on t
     public void setGenre(Genre genre) {
         this.genre = genre;
     }
+
     public List<Review> getReviews() {
         return reviews;
     }
@@ -106,5 +105,4 @@ public abstract class Title { //main class of Books, represent certain book on t
     public void setReviews(List<Review> reviews) {
         this.reviews = reviews;
     }
-
 }

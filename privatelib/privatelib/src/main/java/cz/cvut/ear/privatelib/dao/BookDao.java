@@ -1,16 +1,16 @@
 package cz.cvut.ear.privatelib.dao;
 
+import cz.cvut.ear.privatelib.model.Author;
 import org.springframework.stereotype.Repository;
 
 import java.awt.print.Book;
 import java.util.List;
 
 @Repository
-public class BookDao {
-    /*public BookDao { super(Book.class); }
+public class BookDao extends AbstractDao<Book> {
 
-    @Override
-    public List<Book> findAll(){
-        return em.createQuery("SELECT b FROM Book WHERE b.removed = FALSE", Book.class).getResultList();
-    } */
+
+    public BookDao(Class<Book> type) {
+        super(type);
+    }
 }

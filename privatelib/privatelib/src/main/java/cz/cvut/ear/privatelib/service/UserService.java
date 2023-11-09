@@ -15,9 +15,18 @@ public class UserService {
     private final UserDao dao;
     private final PasswordEncoder passwordEncoder;
 
+    final User currentUser = new User(); //simulate logged-in user
+
+
     @Autowired
-    public UserService(UserDao dao, PasswordEncoder passwordEncoder) { // хз почему паспорт инкодер не хочет подключаться
+    public UserService(UserDao dao, PasswordEncoder passwordEncoder) {
         this.dao = dao;
         this.passwordEncoder = passwordEncoder;
     }
+
+    //TO DO LIST
+    // 1) persist
+    // 2) exists
+
+
 }

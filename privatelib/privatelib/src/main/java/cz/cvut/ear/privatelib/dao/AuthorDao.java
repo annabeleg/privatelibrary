@@ -1,4 +1,12 @@
 package cz.cvut.ear.privatelib.dao;
 
-public class AuthorDao {
+import cz.cvut.ear.privatelib.model.Author;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public class AuthorDao extends AbstractDao<Author>{
+
+    public AuthorDao(Class<Author> type) {
+        super(type);
+    }
 }

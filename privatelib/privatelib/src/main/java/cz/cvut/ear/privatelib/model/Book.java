@@ -13,7 +13,6 @@ public class Book extends Title {
     private Boolean physicallytaken = false;
     private Boolean loaned = false;
 
-
     public Boolean getReserved() {
         return reserved;
     }

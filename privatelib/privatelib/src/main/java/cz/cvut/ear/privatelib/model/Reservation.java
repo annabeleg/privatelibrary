@@ -11,11 +11,9 @@ public class Reservation {
     @Id
     @GeneratedValue
     private Integer reservationId;
-
-    //@Column(nullable = false)
     private Boolean approved = false;
 
-    @ManyToOne //???
+    @ManyToOne
     @JoinColumn(name = "book_id")
     private Book book;
     @ManyToOne
@@ -43,5 +41,13 @@ public class Reservation {
 
     public void setOwner(User owner) {
         this.owner = owner;
+    }
+
+    public Book getBook() {
+        return book;
+    }
+
+    public void setBook(Book book) {
+        this.book = book;
     }
 }

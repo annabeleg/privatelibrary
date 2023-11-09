@@ -1,0 +1,60 @@
+package cz.cvut.ear.privatelib.dao;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceException;
+
+import java.util.List;
+import java.util.Objects;
+
+public abstract class AbstractDao<T> {
+    @PersistenceContext
+    protected EntityManager manager;
+
+    public AbstractDao(Class<T> type) {
+        this.type = type;
+    }
+
+    protected final Class<T> type;
+
+    //TO DO LIST:
+    //1) find
+    //2) findAll
+    //3) persist
+    //4) update
+    //5) remove
+
+    public T getEntityById(Integer id) {
+        Objects.requireNonNull(id);
+        return manager.find(type, id);
+    }
+
+    public List<T> getAll() {
+        try {
+            return manager.createQuery("SELECT e FROM " + type.getSimpleName() + " e", type).getResultList();
+        } catch (RuntimeException e) {
+            throw new PersistenceException(e);
+        }
+    }
+
+    public void delete(T entity) {
+        Objects.requireNonNull(entity);
+        try {
+            final T toRemove = manager.merge(entity);
+            if (toRemove != null) {
+                manager.remove(toRemove);
+            }
+        } catch (RuntimeException e) {
+            throw new PersistenceException(e);
+        }
+    }
+
+    public T update(T entity) {
+        Objects.requireNonNull(entity);
+        try {
+            return manager.merge(entity);
+        } catch (RuntimeException e) {
+            throw new PersistenceException(e);
+        }
+    }
+
+}

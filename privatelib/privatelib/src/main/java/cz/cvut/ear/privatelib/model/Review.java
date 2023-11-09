@@ -19,21 +19,23 @@ public class Review {
     @Column(name ="comment", nullable = false)
     private String comment;
 
-    @ManyToMany(mappedBy = "reviews")
-    private List<Title> books;
+    @ManyToOne
+    @JoinColumn(name = "book_id")
+    private Title book;
 
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
 
-
-    public List<Title> getBooks() {
-        return books;
+    public Title getBook() {
+        return book;
     }
 
-    public void setBooks(List<Title> books) {
-        this.books = books;
+    public void setBook(Title book) {
+        this.book = book;
     }
+
+
     public Integer getReviewId() {
         return reviewId;
     }
