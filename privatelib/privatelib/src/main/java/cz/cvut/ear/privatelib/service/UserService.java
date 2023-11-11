@@ -11,7 +11,7 @@ import java.util.Objects;
 
 
 @Service
-public class UserService {
+public class          UserService {
     private final UserDao dao;
     private final PasswordEncoder passwordEncoder;
 
@@ -24,9 +24,22 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    @Transactional
+    public void persist(User user) {
+        Objects.requireNonNull(user);
+        user.encodePassword(passwordEncoder);
+        dao.persist(user);
+    }
+
+
+    @Transactional(readOnly = true)
+    public boolean exists(String username) {
+        return dao.findByUsername(username) != null;
+    }
+
     //TO DO LIST
-    // 1) persist
-    // 2) exists
+    // 1) persist +
+    // 2) exists +
 
 
 }

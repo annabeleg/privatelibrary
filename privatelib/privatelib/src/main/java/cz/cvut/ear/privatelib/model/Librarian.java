@@ -1,13 +1,14 @@
 package cz.cvut.ear.privatelib.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.*;
 
 import java.util.List;
 
 @Entity
+@NamedQueries({
+        @NamedQuery(name = "Librarian.findByUsername", query = "SELECT u FROM Librarian u WHERE u.username = :username"),
+        @NamedQuery(name = "Librarian.findById", query = "SELECT u FROM Librarian u WHERE u.userId = :userId")
+})
 public class Librarian extends User {
     /* TO DO LIST:
     public void addBook();
@@ -28,4 +29,5 @@ public class Librarian extends User {
     public void setLoans(List<Loan> loans) {
         this.loans = loans;
     }
+
 }

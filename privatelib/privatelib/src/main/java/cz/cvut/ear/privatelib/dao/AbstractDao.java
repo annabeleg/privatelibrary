@@ -3,6 +3,7 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceException;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
@@ -52,6 +53,28 @@ public abstract class AbstractDao<T> {
         Objects.requireNonNull(entity);
         try {
             return manager.merge(entity);
+        } catch (RuntimeException e) {
+            throw new PersistenceException(e);
+        }
+    }
+
+    public void persist(T entity) {
+        Objects.requireNonNull(entity);
+        try {
+            manager.persist(entity);
+        } catch (RuntimeException e) {
+            throw new PersistenceException(e);
+        }
+    }
+
+
+    public void persist(Collection<T> entities) {
+        Objects.requireNonNull(entities);
+        if (entities.isEmpty()) {
+            return;
+        }
+        try {
+            entities.forEach(this::persist);
         } catch (RuntimeException e) {
             throw new PersistenceException(e);
         }

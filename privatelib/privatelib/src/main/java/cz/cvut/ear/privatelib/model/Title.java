@@ -5,6 +5,9 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
+@NamedQueries({
+        @NamedQuery(name = "Title.findAllByGenre", query = "SELECT t FROM Title t WHERE t.genre = :genre AND t.removed = FALSE")
+})
 public abstract class Title { //main class of Books, represent certain book on the website(in app)
 
     @Id
@@ -41,6 +44,15 @@ public abstract class Title { //main class of Books, represent certain book on t
 
     private Boolean removed = false;
     public Title() {}
+
+    public Boolean getRemoved() {
+        return removed;
+    }
+
+    public void setRemoved(Boolean removed) {
+        this.removed = removed;
+    }
+
     public Integer getBookId() {
         return bookId;
     }

@@ -54,24 +54,18 @@ public class User {
         this.password = password;
     }
 
-    public void register(){}
-
-    public void login(){}
-
-    public void writeReview(){}
-
-    public void rateBook(){}
-
-    public void makeReservation(){}
-
-    public void takeBooksFromReservation(){}
-
-    public void returnsBook(){}
     public List<Review> getReviews() {
         return reviews;
     }
 
     public void setReviews(List<Review> reviews) {
         this.reviews = reviews;
+    }
+    public void encodePassword(PasswordEncoder encoder) {
+        this.password = encoder.encode(password);
+    }
+
+    public void erasePassword() {
+        this.password = null;
     }
 }
