@@ -1,5 +1,6 @@
 package cz.cvut.ear.privatelib.environment;
 
+import cz.cvut.ear.privatelib.model.Title;
 import cz.cvut.ear.privatelib.model.User;
 
 import java.util.Random;
@@ -37,11 +38,13 @@ public class Generator {
         return user;
     }
 
-    public static Product generateProduct() {
-        final Product p = new Product();
-        p.setName("Product" + randomInt());
-        p.setAmount(1);
-        p.setPrice(1.0);
-        return p;
+    public static Title generateTitle() {
+        final Title title = new Title();
+        title.setNameOfBook("name" + randomInt());
+        title.setDescriptionOfBook(Integer.toString(randomInt()));
+        title.setPublicationYear(randomInt());
+        return title;
     }
+
+
 }

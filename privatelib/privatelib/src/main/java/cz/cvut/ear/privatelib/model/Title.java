@@ -8,7 +8,7 @@ import java.util.List;
 @NamedQueries({
         @NamedQuery(name = "Title.findAllByGenre", query = "SELECT t FROM Title t WHERE t.genre = :genre AND t.removed = FALSE")
 })
-public abstract class Title { //main class of Books, represent certain book on the website(in app)
+public class Title { //main class of Books, represent certain book on the website(in app)
 
     @Id
     @GeneratedValue

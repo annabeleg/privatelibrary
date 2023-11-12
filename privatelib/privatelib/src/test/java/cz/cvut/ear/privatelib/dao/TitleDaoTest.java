@@ -1,7 +1,11 @@
 package cz.cvut.ear.privatelib.dao;
 
 import cz.cvut.ear.privatelib.PrivateLibraryApplication;
+import cz.cvut.ear.privatelib.environment.Generator;
 import cz.cvut.ear.privatelib.model.Genre;
+import cz.cvut.ear.privatelib.model.Title;
+import cz.cvut.ear.privatelib.service.SystemInitializer;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
@@ -10,9 +14,11 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
 import org.springframework.test.context.ActiveProfiles;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import static cz.cvut.ear.privatelib.environment.Generator.randomInt;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
@@ -26,24 +32,48 @@ public class TitleDaoTest {
     @Autowired
     private TitleDao sut;
 
-//    @Test
-//    public void findAllByCategoryReturnsProductsInSpecifiedCategory() {
-//        final Category cat = generateCategory("testCategory");
-//
-//        final List<Product> products = generateProducts(cat);
-//        final List<Product> result = sut.findAll(cat);
-//        assertEquals(products.size(), result.size());
-//        products.sort(Comparator.comparing(Product::getName));
-//        result.sort(Comparator.comparing(Product::getName));
-//        for (int i = 0; i < products.size(); i++) {
-//            assertEquals(products.get(i).getId(), result.get(i).getId());
-//        }
-//    }
-//
-//    private Genre generateGenre(String name) {
-//        final Genre cat = new Genre();
-//        cat.setName(name);
-//        em.persist(cat);
-//        return cat;
-//    }
+    @Test
+    public void findAllReturnsAllUsers() {
+        Title title;
+        for(int i = 0; i < 5; i++) {
+            title = Generator.generateTitle();
+            em.persist(title);
+        }
+
+        final List<Title> result = sut.getAll();
+
+        Assertions.assertNotNull(result);
+        Assertions.assertEquals(5, result.size());
+    }
+
+    @Test
+    public void findAllByGenreReturnsProductsInSpecifiedGenre() {
+        final Genre genre = generateGenre("testCategory");
+
+        final List<Title> titles = generateTitles(genre);
+        final List<Title> result = sut.findAllByGenre(genre);
+        assertEquals(titles.size(), result.size());
+        titles.sort(Comparator.comparing(Title::getNameOfBook));
+        result.sort(Comparator.comparing(Title::getNameOfBook));
+        for (int i = 0; i < titles.size(); i++) {
+            assertEquals(titles.get(i).getBookId(), result.get(i).getBookId());
+        }
+    }
+
+    private Genre generateGenre(String name) {
+        final Genre genre = new Genre();
+        genre.setNameOfGenre(name);
+        em.persist(genre);
+        return genre;
+    }
+
+    private List<Title> generateTitles(Genre genre) {
+        final List<Title> inCategory = new ArrayList<>();
+        for (int i = 0; i < 10; i++) {
+            final Title p = Generator.generateTitle();
+            p.setGenre(genre);
+            em.persist(p);
+        }
+        return inCategory;
+    }
 }

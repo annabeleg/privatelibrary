@@ -3,6 +3,7 @@ package cz.cvut.ear.privatelib.dao;
 import cz.cvut.ear.privatelib.PrivateLibraryApplication;
 import cz.cvut.ear.privatelib.environment.Generator;
 import cz.cvut.ear.privatelib.model.User;
+import cz.cvut.ear.privatelib.service.SystemInitializer;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
