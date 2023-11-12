@@ -2,7 +2,10 @@ package cz.cvut.ear.privatelib.model;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 @Entity
 @Table(name = "RESERVATION")
@@ -13,12 +16,20 @@ public class Reservation {
     private Integer reservationId;
     private Boolean approved = false;
 
-    @ManyToOne
+    @OneToMany
     @JoinColumn(name = "book_id")
-    private Book book;
+    private List<Book> books;
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User owner;
+
+    public List<Book> getBooks() {
+        return books;
+    }
+
+    public void setBooks(List<Book> books) {
+        this.books = books;
+    }
 
     public Integer getReservationId() {
         return reservationId;
@@ -43,11 +54,4 @@ public class Reservation {
         this.owner = owner;
     }
 
-    public Book getBook() {
-        return book;
-    }
-
-    public void setBook(Book book) {
-        this.book = book;
-    }
 }

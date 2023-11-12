@@ -52,12 +52,4 @@ public class TitleService {
         dao.update(title);
     }
 
-    //TO DO LIST:
-    //1)find all
-    //2)find all by category
-    //3)find by Id
-    //4)persist
-    //5)update
-    //6)remove
-
 }

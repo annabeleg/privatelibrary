@@ -16,7 +16,7 @@ public class LibrarianService {
     private final LibrarianDao dao;
     private final PasswordEncoder passwordEncoder;
 
-    final User currentUser = new User(); //simulate logged-in user
+    final Librarian currentLibrarian = new Librarian(); //simulate logged-in librarian
 
 
     @Autowired
@@ -26,10 +26,10 @@ public class LibrarianService {
     }
 
     @Transactional
-    public void persist(Librarian user) {
-        Objects.requireNonNull(user);
-        user.encodePassword(passwordEncoder);
-        dao.persist(user);
+    public void persist(Librarian librarian) {
+        Objects.requireNonNull(librarian);
+        librarian.encodePassword(passwordEncoder);
+        dao.persist(librarian);
     }
 
 

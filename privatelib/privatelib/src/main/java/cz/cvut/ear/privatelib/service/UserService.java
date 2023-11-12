@@ -11,7 +11,7 @@ import java.util.Objects;
 
 
 @Service
-public class          UserService {
+public class UserService {
     private final UserDao dao;
     private final PasswordEncoder passwordEncoder;
 
@@ -36,10 +36,6 @@ public class          UserService {
     public boolean exists(String username) {
         return dao.findByUsername(username) != null;
     }
-
-    //TO DO LIST
-    // 1) persist +
-    // 2) exists +
 
 
 }

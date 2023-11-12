@@ -17,13 +17,6 @@ public abstract class AbstractDao<T> {
 
     protected final Class<T> type;
 
-    //TO DO LIST:
-    //1) find
-    //2) findAll
-    //3) persist
-    //4) update
-    //5) remove
-
     public T getEntityById(Integer id) {
         Objects.requireNonNull(id);
         return manager.find(type, id);
@@ -66,7 +59,6 @@ public abstract class AbstractDao<T> {
             throw new PersistenceException(e);
         }
     }
-
 
     public void persist(Collection<T> entities) {
         Objects.requireNonNull(entities);

@@ -6,8 +6,10 @@ import java.util.List;
 
 @Entity
 @NamedQueries({
-        @NamedQuery(name = "Title.findAllByGenre", query = "SELECT t FROM Title t WHERE t.genre = :genre AND t.removed = FALSE")
+        @NamedQuery(name = "Title.findAllByGenre", query = "SELECT t FROM Title t WHERE t.genre = :genre AND t.removed = FALSE"),
+        @NamedQuery(name = "Title.findByAuthor", query = "SELECT t FROM Title t JOIN t.authors a WHERE a = :author")
 })
+
 public class Title { //main class of Books, represent certain book on the website(in app)
 
     @Id
@@ -24,6 +26,8 @@ public class Title { //main class of Books, represent certain book on the websit
 
     @Column
     private String ratingOfBook;
+
+    @Column
     private int numberOfItems;
 
     @Basic(optional = false)
@@ -102,19 +106,27 @@ public class Title { //main class of Books, represent certain book on the websit
         this.authors = authors;
     }
 
-    public Genre getGenre() {
-        return genre;
-    }
-
-    public void setGenre(Genre genre) {
-        this.genre = genre;
-    }
-
     public List<Review> getReviews() {
         return reviews;
     }
 
     public void setReviews(List<Review> reviews) {
         this.reviews = reviews;
+    }
+
+    public int getNumberOfItems() {
+        return numberOfItems;
+    }
+
+    public void setNumberOfItems(int numberOfItems) {
+        this.numberOfItems = numberOfItems;
+    }
+
+    public Genre getGenre() {
+        return genre;
+    }
+
+    public void setGenre(Genre genre) {
+        this.genre = genre;
     }
 }
