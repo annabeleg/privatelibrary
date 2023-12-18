@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class AuthorDao extends AbstractDao<Author>{
 
-    public AuthorDao(Class<Author> type) {
-        super(type);
+    public AuthorDao() {
+        super(Author.class);
     }
 }

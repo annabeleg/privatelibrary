@@ -1,39 +1,40 @@
 package cz.cvut.ear.privatelib.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 
 import java.util.List;
 
 @Entity
 public class Review {
-    //userId connection
+
+    //**
     @Id
     @GeneratedValue
     private Integer reviewId;
 
+    //**
     @Basic(optional = false)
-    @Column(name ="rating", nullable = false)
+    @Column(nullable = false)
+    @Min(1)
+    @Max(5)
     private Integer rating;
 
-    @Basic(optional = false)
-    @Column(name ="comment", nullable = false)
+    //**
+    @Column(columnDefinition = "TEXT")
     private String comment;
 
-    @ManyToOne
-    @JoinColumn(name = "book_id")
-    private Title book;
 
+    //**
     @ManyToOne
-    @JoinColumn(name = "user_id")
+    @JoinColumn(nullable = false)
+    private Title title;
+
+    //**
+    @ManyToOne
+    @JoinColumn(nullable = false)
     private User user;
-
-    public Title getBook() {
-        return book;
-    }
-
-    public void setBook(Title book) {
-        this.book = book;
-    }
 
 
     public Integer getReviewId() {

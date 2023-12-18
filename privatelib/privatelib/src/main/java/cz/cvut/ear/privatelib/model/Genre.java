@@ -31,14 +31,5 @@ public class Genre {
         this.genreId = genreId;
     }
 
-    @OneToMany(mappedBy = "genre")
-    private List<Title> books;
 
-    public List<Title> getBooks() {
-        return books;
-    }
-
-    public void setBooks(List<Title> books) {
-        this.books = books;
-    }
 }

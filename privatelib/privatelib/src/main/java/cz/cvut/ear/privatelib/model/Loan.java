@@ -7,17 +7,19 @@ import java.util.List;
 
 @Entity
 public class Loan {
+
     @Id
     @GeneratedValue
     private Integer loanId;
 
-    //userId connection
-    //list of Books
-    @OneToMany(cascade = CascadeType.MERGE)
-    @JoinColumn(name = "loanId")
-    private List<Book> books;
-    @ManyToMany(mappedBy = "loans")
-    private List<Librarian> librarians;
+    @OneToMany
+    @JoinColumn(name = "loan_id")
+    private List<Book> items;
+
+    @ManyToOne
+    @JoinColumn(nullable = false)
+    private User user;
+
     @Basic(optional = false)
     private Date dueDate;
 
@@ -33,21 +35,6 @@ public class Loan {
         this.loanId = loanId;
     }
 
-    public List<Book> getBooks() {
-        return books;
-    }
-
-    public void setBooks(List<Book> books) {
-        this.books = books;
-    }
-
-    public List<Librarian> getLibrarians() {
-        return librarians;
-    }
-
-    public void setLibrarians(List<Librarian> librarians) {
-        this.librarians = librarians;
-    }
 
     public Date getDueDate() {
         return dueDate;

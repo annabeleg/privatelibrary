@@ -6,7 +6,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class LoanDao extends AbstractDao<Loan> {
-    public LoanDao(Class<Loan> type) {
-        super(type);
+    public LoanDao() {
+        super(Loan.class);
     }
 }

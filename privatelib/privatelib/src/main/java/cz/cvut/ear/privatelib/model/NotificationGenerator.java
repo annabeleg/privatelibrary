@@ -6,7 +6,7 @@ import jakarta.persistence.OneToOne;
 
 
 public class NotificationGenerator {
-    private Integer userId;
+
     private String message;
 
     public void generateNotification(){}

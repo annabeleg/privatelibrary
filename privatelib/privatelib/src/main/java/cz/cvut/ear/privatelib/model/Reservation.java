@@ -8,28 +8,28 @@ import java.util.Objects;
 import java.util.Optional;
 
 @Entity
-@Table(name = "RESERVATION")
 public class Reservation {
 
+    //**
     @Id
     @GeneratedValue
     private Integer reservationId;
+
+    //@Column
     private Boolean approved = false;
+    private Boolean closedBecauseUserTookTheBook = false; //??
 
-    @OneToMany
-    @JoinColumn(name = "book_id")
-    private List<Book> books;
+    //**
+    @OneToMany(cascade = CascadeType.PERSIST, orphanRemoval = true)
+    @JoinColumn(name = "reservation_id")
+    private List<Book> items;
+
+
+    //**
     @ManyToOne
-    @JoinColumn(name = "user_id")
-    private User owner;
+    @JoinColumn(nullable = false)
+    private User customer;
 
-    public List<Book> getBooks() {
-        return books;
-    }
-
-    public void setBooks(List<Book> books) {
-        this.books = books;
-    }
 
     public Integer getReservationId() {
         return reservationId;
@@ -46,12 +46,5 @@ public class Reservation {
         this.approved = approved;
     }
 
-    public User getOwner() {
-        return owner;
-    }
-
-    public void setOwner(User owner) {
-        this.owner = owner;
-    }
 
 }

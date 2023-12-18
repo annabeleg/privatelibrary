@@ -11,8 +11,8 @@ import java.util.List;
 @Repository
 public class BookDao extends AbstractDao<Book> {
 
-    public BookDao(Class<Book> type) {
-        super(type);
+    public BookDao() {
+        super(Book.class);
     }
 
 

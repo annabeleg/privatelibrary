@@ -10,8 +10,8 @@ import java.util.Objects;
 
 @Repository
 public class TitleDao extends AbstractDao<Title>{
-    public TitleDao(Class<Title> type) {
-        super(type);
+    public TitleDao() {
+        super(Title.class);
     }
 
     @Override

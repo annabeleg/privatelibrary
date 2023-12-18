@@ -19,8 +19,6 @@ public class Author {
     @Column(nullable = false)
     private String secondName;
 
-    @ManyToMany(mappedBy = "authors")
-    private List<Title> books;
 
     public Integer getAuthorId() {
         return authorId;
@@ -46,11 +44,4 @@ public class Author {
         this.secondName = secondName;
     }
 
-    public List<Title> getBooks() {
-        return books;
-    }
-
-    public void setBooks(List<Title> books) {
-        this.books = books;
-    }
 }

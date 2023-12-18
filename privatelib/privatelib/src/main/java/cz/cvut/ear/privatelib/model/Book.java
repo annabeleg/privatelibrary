@@ -6,7 +6,24 @@ import java.util.List;
 
 
 @Entity
-public class Book extends Title {
+//@PrimaryKeyJoinColumn(name = "book_id")
+public class Book { //думаю, что этот класс лучше не делать наследником Title, сделаем лучше просто связь с ним
+
+    //**
+    @Id
+    @GeneratedValue
+    private Integer bookId;
+
+    //**
+    @Basic(optional = false)
+    @Column(nullable = false)
+    private Integer numberOfItems;
+
+    //**
+    @ManyToOne(optional = false)
+    @JoinColumn(nullable = false)
+    private Title title;
+
 
     private Boolean reserved = false;
 

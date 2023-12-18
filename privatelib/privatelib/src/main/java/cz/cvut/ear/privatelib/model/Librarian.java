@@ -13,21 +13,16 @@ public class Librarian extends User {
     /* TO DO LIST:
     public void addBook();
     public void removeBook();
-    public void approveReservation();
-    public void cancelReservation();
-    public void takeBooksFromReservation(); */
-    @ManyToMany
+    public void approveThatUserTookBooks();
+    public void approveReservation(); ????????????????? надо ли это? это же система делает сама
+    public void cancelReservation(); ????????????????? надо ли это? это же система делает сама
+    public void takeBooksFromReservation(); ?????????????????
+        */
+    /*@ManyToMany
     @JoinTable(name = "LIBRARIAN_LOAN",
             joinColumns = @JoinColumn(name = "librarian_id"),
             inverseJoinColumns = @JoinColumn(name = "loan_id"))
-    private List<Loan> loans;
+    private List<Loan> loans; */
 
-    public List<Loan> getLoans() {
-        return loans;
-    }
-
-    public void setLoans(List<Loan> loans) {
-        this.loans = loans;
-    }
 
 }

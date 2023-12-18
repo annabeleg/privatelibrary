@@ -8,8 +8,8 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class LibrarianDao extends AbstractDao<Librarian>{
-    public LibrarianDao(Class<Librarian> type) {
-        super(type);
+    public LibrarianDao() {
+        super(Librarian.class);
     }
 
     public User findByUsername(String username) {

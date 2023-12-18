@@ -1,7 +1,11 @@
 package cz.cvut.ear.privatelib.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import org.hibernate.annotations.AnyDiscriminator;
 
+import java.time.Year;
 import java.util.List;
 
 @Entity
@@ -12,41 +16,55 @@ import java.util.List;
 
 public class Title { //main class of Books, represent certain book on the website(in app)
 
+    //**
     @Id
     @GeneratedValue
-    private Integer bookId;
+    private Integer titleId;
 
+    //**
     @Basic(optional = false)
     @Column(nullable = false)
     private String nameOfBook;
 
+    //**
+    @Column(nullable = false)
+    private String publishier;
+
+    //**
     @Basic(optional = false)
     @Column(nullable = false)
     private String descriptionOfBook;
 
-    @Column
-    private String ratingOfBook;
+    //**
+    @Min(1)
+    @Max(5)
+    private Integer ratingOfBook;
 
-    @Column
-    private int numberOfItems;
 
+    //**
     @Basic(optional = false)
     @Column(nullable = false)
-    private int publicationYear;
+    private Integer numberOfItems;
 
-    @ManyToMany
-    @JoinTable(name = "AUTHORS",
-            joinColumns = @JoinColumn(name = "book_id"),
-            inverseJoinColumns = @JoinColumn(name = "author_id"))
+    //**
+    @Basic(optional = false)
+    @Column(nullable = false)
+    @Min(1000)
+    @Max(2023)
+    private Integer publicationYear;
+
+    //**
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(name = "title_author")
     private List<Author> authors;
 
+    //** Genre connection
     @ManyToOne
-    @JoinColumn(name = "genre_id")
+    @JoinColumn(nullable = false)
     private Genre genre;
-    @OneToMany(mappedBy = "book")
-    private List<Review> reviews;
 
-    private Boolean removed = false;
+
+    private Boolean removed = false; //омг, я не помню, для чего это
     public Title() {}
 
     public Boolean getRemoved() {
@@ -55,14 +73,6 @@ public class Title { //main class of Books, represent certain book on the websit
 
     public void setRemoved(Boolean removed) {
         this.removed = removed;
-    }
-
-    public Integer getBookId() {
-        return bookId;
-    }
-
-    public void setBookId(Integer bookId) {
-        this.bookId = bookId;
     }
 
     public String getNameOfBook() {
@@ -81,13 +91,6 @@ public class Title { //main class of Books, represent certain book on the websit
         this.descriptionOfBook = descriptionOfBook;
     }
 
-    public String getRatingOfBook() {
-        return ratingOfBook;
-    }
-
-    public void setRatingOfBook(String ratingOfBook) {
-        this.ratingOfBook = ratingOfBook;
-    }
 
     public int getPublicationYear() {
         return publicationYear;
@@ -106,13 +109,6 @@ public class Title { //main class of Books, represent certain book on the websit
         this.authors = authors;
     }
 
-    public List<Review> getReviews() {
-        return reviews;
-    }
-
-    public void setReviews(List<Review> reviews) {
-        this.reviews = reviews;
-    }
 
     public int getNumberOfItems() {
         return numberOfItems;

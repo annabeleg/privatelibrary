@@ -32,10 +32,10 @@ public class UserService {
     }
 
 
-    @Transactional(readOnly = true)
+    /*@Transactional(readOnly = true)
     public boolean exists(String username) {
         return dao.findByUsername(username) != null;
-    }
+    } */
 
 
 }
