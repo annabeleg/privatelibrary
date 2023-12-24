@@ -9,7 +9,7 @@ public class Author {
 
     @Id
     @GeneratedValue
-    private Integer authorId;
+    private Integer id;
 
     @Basic(optional = false)
     @Column(nullable = false)
@@ -20,13 +20,6 @@ public class Author {
     private String secondName;
 
 
-    public Integer getAuthorId() {
-        return authorId;
-    }
-
-    public void setAuthorId(Integer authorId) {
-        this.authorId = authorId;
-    }
 
     public String getFirstName() {
         return firstName;

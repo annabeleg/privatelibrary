@@ -7,39 +7,38 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import java.util.List;
 
 @Entity
+@Table(name = "EAR_USER")
 @NamedQueries({
-        @NamedQuery(name = "User.findByUsername", query = "SELECT u FROM User u WHERE u.username = :username"),
-        @NamedQuery(name = "User.findById", query = "SELECT u FROM User u WHERE u.userId = :userId")
+        @NamedQuery(name = "User.findByUsername", query = "SELECT u FROM User u WHERE u.username = :username")
+        //@NamedQuery(name = "User.findById", query = "SELECT u FROM User u WHERE u.userId = :userId")
 })
 public class User {
-    //**
+
     @Id
     @GeneratedValue
-    private Integer userId;
+    private Integer id;
 
-    //**
+
     @Basic(optional = false)
     @Column(name ="username", nullable = false, unique = true)
     private String username;
 
-    //**
+
     @Basic(optional = false)
     @Column(name ="password", nullable = false)
     private String password;
 
-    //**
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role")
+    private Role role;
+
     @JsonIgnore
     @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Cart cart;
 
 
-    public Integer getUserId() {
-        return userId;
-    }
+    //GETTERS AND SETTERS
 
-    public void setUserId(Integer userId) {
-        this.userId = userId;
-    }
 
     public String getUsername() {
         return username;
@@ -63,4 +62,24 @@ public class User {
     public void erasePassword() {
         this.password = null;
     }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
+    public Cart getCart() {
+        return cart;
+    }
+
+    public void setCart(Cart cart) {
+        this.cart = cart;
+    }
+
+
+    //*******************************************************
+
 }

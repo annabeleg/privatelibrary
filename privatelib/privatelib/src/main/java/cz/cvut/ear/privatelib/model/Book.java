@@ -12,7 +12,7 @@ public class Book { //думаю, что этот класс лучше не д�
     //**
     @Id
     @GeneratedValue
-    private Integer bookId;
+    private Integer id;
 
     //**
     @Basic(optional = false)

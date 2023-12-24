@@ -9,7 +9,7 @@ public class Genre {
 
     @Id
     @GeneratedValue
-    private Integer genreId;
+    private Integer id;
 
     @Basic(optional = false)
     @Column(nullable = false)
@@ -23,13 +23,7 @@ public class Genre {
         this.nameOfGenre = nameOfGenre;
     }
 
-    public Integer getGenreId() {
-        return genreId;
-    }
 
-    public void setGenreId(Integer genreId) {
-        this.genreId = genreId;
-    }
 
 
 }

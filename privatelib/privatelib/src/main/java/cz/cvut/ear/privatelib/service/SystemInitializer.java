@@ -1,6 +1,7 @@
 package cz.cvut.ear.privatelib.service;
 
 import cz.cvut.ear.privatelib.model.Librarian;
+import cz.cvut.ear.privatelib.model.User;
 import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,26 +30,26 @@ public class SystemInitializer {
         this.txManager = txManager;
     }
 
-    /*@PostConstruct
+    @PostConstruct
     private void initSystem() {
         TransactionTemplate txTemplate = new TransactionTemplate(txManager);
         txTemplate.execute((status) -> {
             generateAdmin();
             return null;
         });
-    } */
+    }
 
     /**
      * Generates an admin account if it does not already exist.
      */
-    /*private void generateAdmin() {
+    private void generateAdmin() {
         if (userService.exists(ADMIN_USERNAME)) {
             return;
         }
-        final Librarian admin = new Librarian();
+        final User admin = new User();
         admin.setUsername(ADMIN_USERNAME);
         admin.setPassword("adm1n");
         LOG.info("Generated admin user with credentials " + admin.getUsername() + "/" + admin.getPassword());
         userService.persist(admin);
-    } */
+    }
 }

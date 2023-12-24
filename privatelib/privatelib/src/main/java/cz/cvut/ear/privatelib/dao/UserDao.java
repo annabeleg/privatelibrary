@@ -10,16 +10,21 @@ public class UserDao extends AbstractDao<User>{
         super(User.class);
     }
 
-    /* public User findByUsername(String username) {
+
+    public User findByUsername(String username) {
         try {
-            return manager.createNamedQuery("User.findByUsername", User.class).setParameter("username", username)
+            return (User) manager.createNamedQuery("User.findByUsername")
+                    .setParameter("username", username)
                     .getSingleResult();
         } catch (NoResultException e) {
             return null;
         }
-    } */
+    }
 
-    /*public User findById(Integer userId){
+    //не знаю, работает ли, и нужно ли?
+
+    /*
+    public User findById(Integer userId){
         try {
             return manager.createNamedQuery("User.findById", User.class).setParameter("userId", userId)
                     .getSingleResult();

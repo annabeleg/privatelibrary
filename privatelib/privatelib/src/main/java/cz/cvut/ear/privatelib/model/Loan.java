@@ -10,7 +10,7 @@ public class Loan {
 
     @Id
     @GeneratedValue
-    private Integer loanId;
+    private Integer id;
 
     @OneToMany
     @JoinColumn(name = "loan_id")
@@ -27,13 +27,6 @@ public class Loan {
     private Boolean overDue = false;
     private int days;
 
-    public Integer getLoanId() {
-        return loanId;
-    }
-
-    public void setLoanId(Integer loanId) {
-        this.loanId = loanId;
-    }
 
 
     public Date getDueDate() {

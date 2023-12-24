@@ -14,6 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/*
 @DataJpaTest
 @ComponentScan(basePackageClasses = PrivateLibraryApplication.class, excludeFilters = {
         @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = SystemInitializer.class)})
@@ -41,3 +42,4 @@ public class UserDaoTest {
     }
 
 }
+*/

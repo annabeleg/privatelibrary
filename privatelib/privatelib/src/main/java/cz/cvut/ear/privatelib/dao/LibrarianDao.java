@@ -12,21 +12,4 @@ public class LibrarianDao extends AbstractDao<Librarian>{
         super(Librarian.class);
     }
 
-    public User findByUsername(String username) {
-        try {
-            return manager.createNamedQuery("Librarian.findByUsername", Librarian.class).setParameter("username", username)
-                    .getSingleResult();
-        } catch (NoResultException e) {
-            return null;
-        }
-    }
-
-    public User findById(Integer userId){
-        try {
-            return manager.createNamedQuery("Librarian.findById", Librarian.class).setParameter("userId", userId)
-                    .getSingleResult();
-        } catch (NoResultException e) {
-            return null;
-        }
-    }
 }

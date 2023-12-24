@@ -6,8 +6,8 @@ import java.util.List;
 
 @Entity
 @NamedQueries({
-        @NamedQuery(name = "Librarian.findByUsername", query = "SELECT u FROM Librarian u WHERE u.username = :username"),
-        @NamedQuery(name = "Librarian.findById", query = "SELECT u FROM Librarian u WHERE u.userId = :userId")
+        @NamedQuery(name = "Librarian.findByUsername", query = "SELECT u FROM Librarian u WHERE u.username = :username")
+        //@NamedQuery(name = "Librarian.findById", query = "SELECT u FROM Librarian u WHERE u.userId = :userId")
 })
 public class Librarian extends User {
     /* TO DO LIST:

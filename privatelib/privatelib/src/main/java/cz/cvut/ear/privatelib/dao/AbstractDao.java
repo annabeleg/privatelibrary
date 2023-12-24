@@ -10,12 +10,12 @@ import java.util.Objects;
 public abstract class AbstractDao<T> {
     @PersistenceContext
     protected EntityManager manager;
+    protected final Class<T> type;
 
     public AbstractDao(Class<T> type) {
         this.type = type;
     }
 
-    protected final Class<T> type;
 
     public T getEntityById(Integer id) {
         Objects.requireNonNull(id);
@@ -30,7 +30,7 @@ public abstract class AbstractDao<T> {
         }
     }
 
-    public void delete(T entity) {
+    public void remove(T entity) {
         Objects.requireNonNull(entity);
         try {
             final T toRemove = manager.merge(entity);
@@ -72,4 +72,7 @@ public abstract class AbstractDao<T> {
         }
     }
 
+    public boolean exists(Integer id) {
+        return id != null && manager.find(type, id) != null;
+    }
 }

@@ -12,7 +12,7 @@ public class Review {
     //**
     @Id
     @GeneratedValue
-    private Integer reviewId;
+    private Integer id;
 
     //**
     @Basic(optional = false)
@@ -37,13 +37,6 @@ public class Review {
     private User user;
 
 
-    public Integer getReviewId() {
-        return reviewId;
-    }
-
-    public void setReviewId(Integer reviewId) {
-        this.reviewId = reviewId;
-    }
 
     public Integer getRating() {
         return rating;

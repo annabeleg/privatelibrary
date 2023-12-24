@@ -19,7 +19,7 @@ public class Title { //main class of Books, represent certain book on the websit
     //**
     @Id
     @GeneratedValue
-    private Integer titleId;
+    private Integer id;
 
     //**
     @Basic(optional = false)

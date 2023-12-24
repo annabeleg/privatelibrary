@@ -13,7 +13,7 @@ public class Reservation {
     //**
     @Id
     @GeneratedValue
-    private Integer reservationId;
+    private Integer id;
 
     //@Column
     private Boolean approved = false;
@@ -31,13 +31,6 @@ public class Reservation {
     private User customer;
 
 
-    public Integer getReservationId() {
-        return reservationId;
-    }
-
-    public void setReservationId(Integer reservationId) {
-        this.reservationId = reservationId;
-    }
     public Boolean getApproved() {
         return approved;
     }
