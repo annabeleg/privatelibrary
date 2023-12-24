@@ -2,17 +2,17 @@ package cz.cvut.ear.privatelib.rest;
 
 import cz.cvut.ear.privatelib.model.User;
 import cz.cvut.ear.privatelib.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
 
 @RestController
 @RequestMapping("/api/register")
 public class UserController {
     private final UserService userService;
 
+    @Autowired
     public UserController(UserService userService) {
         this.userService = userService;
     }
@@ -30,4 +30,6 @@ public class UserController {
         userService.persist(user);
         return ResponseEntity.ok("User registered successfully");
     }
+
+
 }

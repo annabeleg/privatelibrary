@@ -1,6 +1,7 @@
 package cz.cvut.ear.privatelib.service;
 
 import cz.cvut.ear.privatelib.dao.TitleDao;
+import cz.cvut.ear.privatelib.model.Author;
 import cz.cvut.ear.privatelib.model.Genre;
 import cz.cvut.ear.privatelib.model.Title;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,8 +31,16 @@ public class TitleService {
         return dao.findAllByGenre(genre);
     }
 
+
     @Transactional
-    public Title findAllById(Integer id){
+    public List<Title> findAllByAuthor(Author author) {
+        return dao.findAllTitlesBySingleAuthor(author);
+    }
+
+    //add findAllTitlesByMultipleAuthors
+
+    @Transactional(readOnly = true)
+    public Title getEntityById(Integer id){
         return dao.getEntityById(id);
     }
 

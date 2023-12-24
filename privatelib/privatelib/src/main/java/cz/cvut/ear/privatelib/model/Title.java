@@ -166,4 +166,21 @@ public class Title { //main class of Books, represent certain book on the websit
         }
         authors.removeIf(a -> Objects.equals(a.getId(), author.getId()));
     }
+
+    //надо ли??????
+    /**
+     * Add a specific genre to the title.
+     * @param genre The genre to add.
+     */
+    public void addGenre(Genre genre) {
+        Objects.requireNonNull(genre);
+        this.genre = genre;
+    }
+
+    /**
+     * Removes the genre from the title
+     */
+    public void deleteGenre() {
+        this.genre = null;
+    }
 }

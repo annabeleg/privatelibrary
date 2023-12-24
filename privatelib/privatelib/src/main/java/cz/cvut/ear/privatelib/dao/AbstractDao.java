@@ -12,7 +12,7 @@ public abstract class AbstractDao<T> {
     protected EntityManager manager;
     protected final Class<T> type;
 
-    public AbstractDao(Class<T> type) {
+    protected AbstractDao(Class<T> type) {
         this.type = type;
     }
 
