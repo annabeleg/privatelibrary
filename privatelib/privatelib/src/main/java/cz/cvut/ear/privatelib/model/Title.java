@@ -6,15 +6,23 @@ import jakarta.validation.constraints.Min;
 import org.hibernate.annotations.AnyDiscriminator;
 
 import java.time.Year;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Entity
 @NamedQueries({
-        @NamedQuery(name = "Title.findAllByGenre", query = "SELECT t FROM Title t WHERE t.genre = :genre AND t.removed = FALSE"),
-        @NamedQuery(name = "Title.findByAuthor", query = "SELECT t FROM Title t JOIN t.authors a WHERE a = :author")
+        @NamedQuery(name = "Title.findAllByGenre",
+                query = "SELECT t FROM Title t WHERE t.genre = :genre AND t.removed = FALSE"),
+        @NamedQuery(name = "Title.findByAuthor",
+                query = "SELECT t FROM Title t JOIN t.authors a WHERE a = :author AND t.removed = FALSE"),
+        @NamedQuery(name = "Title.findAllByMultipleAuthors",
+                query = "SELECT t FROM Title t JOIN t.authors a WHERE a IN :authors GROUP BY t " +
+                        "HAVING COUNT(DISTINCT a) >= :minAuthorCount AND t.removed = FALSE")
 })
 
 public class Title { //main class of Books, represent certain book on the website(in app)
+
 
     //**
     @Id
@@ -63,10 +71,10 @@ public class Title { //main class of Books, represent certain book on the websit
     @JoinColumn(nullable = false)
     private Genre genre;
 
-
-    private Boolean removed = false; //омг, я не помню, для чего это
+    private Boolean removed = false;
     public Title() {}
 
+    //GETTERS AND SETTERS
     public Boolean getRemoved() {
         return removed;
     }
@@ -124,5 +132,38 @@ public class Title { //main class of Books, represent certain book on the websit
 
     public void setGenre(Genre genre) {
         this.genre = genre;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+    //*******************************************************
+
+    /**
+     * add a certain author to author's list of title
+     * @param author author of title
+     */
+    public void addAuthor(Author author) {
+        Objects.requireNonNull(author);
+        if (authors == null) {
+            this.authors = new ArrayList<>();
+        }
+        authors.add(author);
+    }
+
+    /**
+     * remove a certain author from author's list of title
+     * @param author author of title
+     */
+    public void removeAuthor(Author author) {
+        Objects.requireNonNull(author);
+        if (authors == null) {
+            return;
+        }
+        authors.removeIf(a -> Objects.equals(a.getId(), author.getId()));
     }
 }

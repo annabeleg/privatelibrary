@@ -20,7 +20,14 @@ public class Author {
     private String secondName;
 
 
+    //GETTERS AND SETTERS
+    public Integer getId() {
+        return id;
+    }
 
+    public void setId(Integer id) {
+        this.id = id;
+    }
     public String getFirstName() {
         return firstName;
     }
@@ -36,5 +43,6 @@ public class Author {
     public void setSecondName(String secondName) {
         this.secondName = secondName;
     }
+    //********************************************************************
 
 }

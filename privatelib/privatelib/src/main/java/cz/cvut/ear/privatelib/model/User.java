@@ -39,7 +39,6 @@ public class User {
 
     //GETTERS AND SETTERS
 
-
     public String getUsername() {
         return username;
     }
