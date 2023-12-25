@@ -19,5 +19,9 @@ public class BookService {
         this.dao = dao;
     }
 
+    @Transactional(readOnly = true)
+    public Book find(Integer id) {
+        return dao.find(id);
+    }
 
 }

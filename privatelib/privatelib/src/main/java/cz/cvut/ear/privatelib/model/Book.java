@@ -15,17 +15,14 @@ public class Book { //думаю, что этот класс лучше не д�
     private Integer id;
 
 
-    //**
     @Basic(optional = false)
     @Column(nullable = false)
     private Integer numberOfItems;
 
 
-    //**
     @ManyToOne(optional = false)
     @JoinColumn(nullable = false)
     private Title title;
-
 
     private Boolean reserved = false;
 
