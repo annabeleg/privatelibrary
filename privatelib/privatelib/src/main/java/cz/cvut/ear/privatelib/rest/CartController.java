@@ -20,17 +20,18 @@ public class CartController {
     }
 
 
+
     //пофиксить ошибку позже
     /**
      * Adds a certain book to cart
      * @param bookToAdd
      */
-    @PutMapping(value = "/book_items", consumes = MediaType.APPLICATION_JSON_VALUE)
+    /* @PutMapping(value = "/book_items", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void addBook(@RequestBody Book bookToAdd) {
         final Cart cart = userService.getCurrentUserCart();
         cartService.addBook(cart, bookToAdd);
-    }
+    } */
 
 
     //пофиксить ошибку позже
@@ -38,11 +39,11 @@ public class CartController {
      * Remove a certain book from cart
      * @param bookToAdd
      */
-    @PutMapping(value = "/book_items", consumes = MediaType.APPLICATION_JSON_VALUE)
+    /*@PutMapping(value = "/book_items", consumes = MediaType.APPLICATION_JSON_VALUE)
     public void addBook(@RequestBody Book bookToAdd) {
         final Cart cart = userService.getCurrentUserCart();
         cartService.removeBook(cart, bookToAdd);
-    }
+    } */
 
 
 }

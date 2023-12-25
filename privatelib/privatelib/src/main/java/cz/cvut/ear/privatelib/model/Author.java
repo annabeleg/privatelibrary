@@ -11,13 +11,11 @@ public class Author {
     @GeneratedValue
     private Integer id;
 
-    @Basic(optional = false)
-    @Column(nullable = false)
-    private String firstName;
 
     @Basic(optional = false)
     @Column(nullable = false)
-    private String secondName;
+    private String name;
+
 
 
     //GETTERS AND SETTERS
@@ -28,21 +26,15 @@ public class Author {
     public void setId(Integer id) {
         this.id = id;
     }
-    public String getFirstName() {
-        return firstName;
+
+    public String getName() {
+        return name;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public String getSecondName() {
-        return secondName;
-    }
-
-    public void setSecondName(String secondName) {
-        this.secondName = secondName;
-    }
     //********************************************************************
 
 }

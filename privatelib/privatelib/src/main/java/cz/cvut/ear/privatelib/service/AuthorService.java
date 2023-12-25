@@ -33,6 +33,11 @@ public class AuthorService {
         return dao.getEntityById(id);
     }
 
+    @Transactional
+    public void persist(Author author) {
+        Objects.requireNonNull(author);
+        dao.persist(author);
+    }
 
     /**
      * Adds the certain title to the specified author
