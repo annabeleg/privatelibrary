@@ -49,7 +49,7 @@ public class AuthorController {
     }
 
     @PreAuthorize("hasRole('ROLE_LIBRARIAN')")
-    @DeleteMapping("/{authorId}/titles")
+    @DeleteMapping("/{authorId}/titles/{titleId}")
     public ResponseEntity<Void> removeTitleFromAuthor(@PathVariable Integer authorId, @PathVariable Integer titleId) {
         final Author author = authorService.getAuthorById(authorId);
         final Title titleToRemove = titleService.getEntityById(titleId);

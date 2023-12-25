@@ -68,7 +68,7 @@ public class Title { //main class of Books, represent certain book on the websit
 
     //** Genre connection
     @ManyToOne
-    @JoinColumn(nullable = false)
+    @JoinColumn
     private Genre genre;
 
     private Boolean removed = false;
@@ -174,13 +174,14 @@ public class Title { //main class of Books, represent certain book on the websit
      */
     public void addGenre(Genre genre) {
         Objects.requireNonNull(genre);
-        this.genre = genre;
+        this.setGenre(genre);
     }
 
     /**
      * Removes the genre from the title
      */
-    public void deleteGenre() {
-        this.genre = null;
+    public void removeGenre(Genre genre) {
+        Objects.requireNonNull(genre);
+        this.setGenre(null);
     }
 }

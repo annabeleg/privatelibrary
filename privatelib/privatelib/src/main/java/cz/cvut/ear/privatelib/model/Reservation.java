@@ -2,6 +2,7 @@ package cz.cvut.ear.privatelib.model;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -15,15 +16,17 @@ public class Reservation {
     @GeneratedValue
     private Integer id;
 
-    //@Column
-    private Boolean approved = false;
-    private Boolean closedBecauseUserTookTheBook = false; //??
+    @Column
+    private LocalDateTime created;
+
+
+    @Column
+    private Boolean approvedByLibrarianBecauseItWasPhysicallyTaken = false;
 
     //**
     @OneToMany(cascade = CascadeType.PERSIST, orphanRemoval = true)
     @JoinColumn(name = "reservation_id")
     private List<Book> items;
-
 
     //**
     @ManyToOne
@@ -31,13 +34,41 @@ public class Reservation {
     private User customer;
 
 
-    public Boolean getApproved() {
-        return approved;
+    //GETTERS AND SETTERS
+
+    public LocalDateTime getCreated() {
+        return created;
     }
 
-    public void setApproved(Boolean approved) {
-        this.approved = approved;
+    public void setCreated(LocalDateTime created) {
+        this.created = created;
     }
+
+    public Boolean getApprovedByLibrarianBecauseItWasPhysicallyTaken() {
+        return approvedByLibrarianBecauseItWasPhysicallyTaken;
+    }
+
+    public void setApprovedByLibrarianBecauseItWasPhysicallyTaken(Boolean approvedByLibrarianBecauseItWasPhysicallyTaken) {
+        this.approvedByLibrarianBecauseItWasPhysicallyTaken = approvedByLibrarianBecauseItWasPhysicallyTaken;
+    }
+
+    public List<Book> getItems() {
+        return items;
+    }
+
+    public void setItems(List<Book> items) {
+        this.items = items;
+    }
+
+    public User getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(User customer) {
+        this.customer = customer;
+    }
+
+    //*****************************************
 
 
 }
