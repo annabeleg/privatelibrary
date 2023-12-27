@@ -18,12 +18,12 @@ public class TitleController {
     }
 
     /**
-     * Represents a page with a certain title (book)
+     * Shows a certain title (book)
      * @param id id of title(book)
      * @return title(book)
      */
     @GetMapping(value = "/{id}")
-    public Title getTitle(@PathVariable Integer id) {
+    public Title getTitleById(@PathVariable Integer id) {
         final Title t = titleService.getEntityById(id);
         /*if (t == null) {
             throw NotFoundException.create("Product", id);
@@ -37,7 +37,7 @@ public class TitleController {
      * @return
      */
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    @PostMapping
+    @PostMapping("/create")
     public ResponseEntity<Title> createTitle(@RequestBody Title title) {
         titleService.persist(title);
         return ResponseEntity.ok(title);
@@ -49,8 +49,8 @@ public class TitleController {
      * @return
      */
     @PreAuthorize("hasRole('LIBRARIAN')")
-    @DeleteMapping("/{id}")
-    public ResponseEntity<String> removeTitle(@PathVariable Integer id) {
+    @DeleteMapping("delete/{id}")
+    public ResponseEntity<String> removeTitleById(@PathVariable Integer id) {
         Title titleToDelete = titleService.getEntityById(id);
         if (titleToDelete == null) {
             return ResponseEntity.notFound().build();
