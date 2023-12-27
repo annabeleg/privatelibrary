@@ -36,6 +36,8 @@ public class User {
     @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Cart cart;
 
+    /*@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true) //перепроверить скобки
+    private List<Review> reviews;*/
 
     //GETTERS AND SETTERS
 
@@ -77,7 +79,6 @@ public class User {
     public void setCart(Cart cart) {
         this.cart = cart;
     }
-
 
     //*******************************************************
 

@@ -71,6 +71,11 @@ public class Title { //main class of Books, represent certain book on the websit
     @JoinColumn
     private Genre genre;
 
+    //?????
+    @OneToMany(mappedBy = "title", cascade = CascadeType.ALL, orphanRemoval = true) //пересмотреть херню в скобках
+    @JoinColumn(name = "review_id")
+    private List<Review> reviews;
+
     private Boolean removed = false;
     public Title() {}
 
@@ -184,4 +189,33 @@ public class Title { //main class of Books, represent certain book on the websit
         Objects.requireNonNull(genre);
         this.setGenre(null);
     }
+
+
+    //**************************************************************************************
+    //надо ли??
+    /**
+     * add a certain review to review's list of title
+     * @param review review to add to title
+     */
+    public void addReview(Review review) {
+        Objects.requireNonNull(review);
+        if (review == null) {
+            this.reviews = new ArrayList<>();
+        }
+        reviews.add(review);
+    }
+
+    //нужно ли вообще будет удалять какое-то ревью? ? ???
+    /**
+     * remove a certain review from review's list of title
+     * @param review review to delete from title
+     */
+    public void removeReview(Review review) {
+        Objects.requireNonNull(review);
+        if (reviews == null) {
+            return;
+        }
+        reviews.removeIf(r -> Objects.equals(r.getId(), review.getId()));
+    }
+
 }

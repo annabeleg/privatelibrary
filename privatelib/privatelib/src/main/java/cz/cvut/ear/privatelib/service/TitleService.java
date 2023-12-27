@@ -31,7 +31,6 @@ public class TitleService {
         return dao.findAllByGenre(genre);
     }
 
-
     @Transactional
     public List<Title> findAllByAuthor(Author author) {
         return dao.findAllTitlesBySingleAuthor(author);

@@ -24,6 +24,7 @@ public class ReservationService {
         this.userService = userService;
     }
 
+    //доделать
     @Transactional
     public Reservation createReservationFromCart(Cart cart) {
         Objects.requireNonNull(cart);

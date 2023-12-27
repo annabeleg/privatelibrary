@@ -18,6 +18,20 @@ public class TitleController {
     }
 
     /**
+     * Represents a page with a certain title (book)
+     * @param id id of title(book)
+     * @return title(book)
+     */
+    @GetMapping(value = "/{id}")
+    public Title getTitle(@PathVariable Integer id) {
+        final Title t = titleService.getEntityById(id);
+        /*if (t == null) {
+            throw NotFoundException.create("Product", id);
+        } */
+        return t;
+    }
+
+    /**
      * Add a new book to a library
      * @param title book to add
      * @return
@@ -45,4 +59,10 @@ public class TitleController {
         return ResponseEntity.ok("Title removed successfully");
     }
 
+    /*
+    @GetMapping("/titles")
+    public List<Title> getTitles() {
+        return titleService.findAll();
+    }
+    */
 }

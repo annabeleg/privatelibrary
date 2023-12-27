@@ -16,7 +16,6 @@ public abstract class AbstractDao<T> {
         this.type = type;
     }
 
-
     public T getEntityById(Integer id) {
         Objects.requireNonNull(id);
         return manager.find(type, id);

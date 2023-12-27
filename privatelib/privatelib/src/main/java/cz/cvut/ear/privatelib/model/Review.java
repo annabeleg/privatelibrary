@@ -5,8 +5,18 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 
 import java.util.List;
+import java.util.Objects;
 
 @Entity
+@NamedQueries({
+        @NamedQuery(
+                name = "Review.findAllByUser", query = "SELECT r FROM Review r WHERE r.user = :user"
+        ),
+        @NamedQuery(
+                name = "Review.findAllByTitle",
+                query = "SELECT r FROM Review r WHERE r.title = :title"
+        )
+})
 public class Review {
 
     //**
@@ -26,18 +36,18 @@ public class Review {
     private String comment;
 
 
-    //**
+    //?????
     @ManyToOne
     @JoinColumn(nullable = false)
     private Title title;
 
-    //**
+    //????
     @ManyToOne
     @JoinColumn(nullable = false)
     private User user;
 
 
-
+    //GETTERS AND SETTERS
     public Integer getRating() {
         return rating;
     }
@@ -54,6 +64,15 @@ public class Review {
         this.comment = comment;
     }
 
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
     public User getUser() {
         return user;
     }
@@ -61,5 +80,8 @@ public class Review {
     public void setUser(User user) {
         this.user = user;
     }
+
+    //***************************************************************
+
 
 }
