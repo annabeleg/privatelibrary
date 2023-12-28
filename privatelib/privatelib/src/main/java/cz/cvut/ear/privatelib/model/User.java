@@ -23,7 +23,6 @@ public class User {
     @Column(name ="username", nullable = false, unique = true)
     private String username;
 
-
     @Basic(optional = false)
     @Column(name ="password", nullable = false)
     private String password;
@@ -36,8 +35,13 @@ public class User {
     @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Cart cart;
 
+
     /*@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true) //перепроверить скобки
     private List<Review> reviews;*/
+
+    public User() {
+        this.role = Role.GUEST;
+    }
 
     //GETTERS AND SETTERS
 
@@ -60,10 +64,6 @@ public class User {
         this.password = encoder.encode(password);
     }
 
-    public void erasePassword() {
-        this.password = null;
-    }
-
     public Role getRole() {
         return role;
     }
@@ -79,6 +79,8 @@ public class User {
     public void setCart(Cart cart) {
         this.cart = cart;
     }
+
+
 
     //*******************************************************
 

@@ -5,38 +5,47 @@ import cz.cvut.ear.privatelib.model.Cart;
 import cz.cvut.ear.privatelib.model.Role;
 import cz.cvut.ear.privatelib.model.User;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 
 import java.util.Objects;
 
 
 @Service
 public class UserService {
-    private final UserDao dao;
+    private final UserDao userDao;
+
     private final PasswordEncoder passwordEncoder;
 
-    //???
-    final User currentUser = new User(); //simulate logged-in user
-
-
     @Autowired
-    public UserService(UserDao dao, PasswordEncoder passwordEncoder) {
-        this.dao = dao;
+    public UserService(UserDao userDao, PasswordEncoder passwordEncoder) {
+        this.userDao = userDao;
         this.passwordEncoder = passwordEncoder;
     }
 
+
+    /**
+     * Save user in database
+     * @param user
+     */
     @Transactional
     public void persist(User user) {
         Objects.requireNonNull(user);
+        //give to user encoded password
         user.encodePassword(passwordEncoder);
+        //role
         if (user.getRole() == null) {
             user.setRole(Role.USER); //нужен ли нам класс Constants??
         }
         createCart(user);
-        dao.persist(user);
+        //save
+        userDao.persist(user);
+    }
+
+    public User findByUsername(String username){
+        return userDao.findByUsername(username);
     }
 
     private void createCart(User user) {
@@ -47,11 +56,15 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public boolean exists(String username) {
-        return dao.findByUsername(username) != null;
+        return userDao.findByUsername(username) != null;
     }
 
-    //getCurrentUserCart() -- нужно ли??
 
+    public Cart getCurrentUserCart() {
+        final User currentUser = SecurityService.getCurrentUser();
+        assert currentUser != null;
+        return currentUser.getCart();
+    }
 
 
 }
