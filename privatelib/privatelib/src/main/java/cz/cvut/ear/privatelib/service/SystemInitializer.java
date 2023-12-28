@@ -1,6 +1,5 @@
 package cz.cvut.ear.privatelib.service;
 
-import cz.cvut.ear.privatelib.model.Librarian;
 import cz.cvut.ear.privatelib.model.User;
 import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
@@ -12,6 +11,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 @Component
 public class SystemInitializer {
+
     private static final Logger LOG = LoggerFactory.getLogger(SystemInitializer.class);
 
     /**
@@ -49,6 +49,7 @@ public class SystemInitializer {
         final User admin = new User();
         admin.setUsername(ADMIN_USERNAME);
         admin.setPassword("adm1n");
+        //admin.setRole(Role.ADMIN);
         LOG.info("Generated admin user with credentials " + admin.getUsername() + "/" + admin.getPassword());
         userService.persist(admin);
     }
