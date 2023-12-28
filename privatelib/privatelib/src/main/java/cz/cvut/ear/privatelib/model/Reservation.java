@@ -11,6 +11,8 @@ import java.util.Optional;
 @Entity
 public class Reservation {
 
+
+
     //**
     @Id
     @GeneratedValue
@@ -35,6 +37,9 @@ public class Reservation {
 
 
     //GETTERS AND SETTERS
+    public Integer getId() {
+        return id;
+    }
 
     public LocalDateTime getCreated() {
         return created;

@@ -71,6 +71,11 @@ public abstract class AbstractDao<T> {
         }
     }
 
+    public T find(Integer id) {
+        Objects.requireNonNull(id);
+        return manager.find(type, id);
+    }
+
     public boolean exists(Integer id) {
         return id != null && manager.find(type, id) != null;
     }

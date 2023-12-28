@@ -18,7 +18,7 @@ public class Loan {
 
     @ManyToOne
     @JoinColumn(nullable = false)
-    private User user;
+    private User customer;
 
     @Basic(optional = false)
     private Date dueDate;
