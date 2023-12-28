@@ -26,12 +26,17 @@ public class ReservationService {
 
     //доделать
     @Transactional
-    public Reservation createReservationFromCart(Cart cart) {
+    public Reservation create(Cart cart) {
         Objects.requireNonNull(cart);
         final Reservation reservation = new Reservation();
         reservation.setCreated(LocalDateTime.now());
         //finish here
         dao.persist(reservation);
         return reservation;
+    }
+
+    @Transactional(readOnly = true)
+    public Reservation find(Integer id) {
+        return dao.find(id);
     }
 }
