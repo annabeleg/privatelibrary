@@ -1,97 +1,74 @@
 package cz.cvut.ear.privatelib.rest;
 
-import jakarta.validation.Valid;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
+
+import cz.cvut.ear.privatelib.config.TokenProvider;
+import cz.cvut.ear.privatelib.dto.UserDto;
+import cz.cvut.ear.privatelib.model.AuthToken;
+import cz.cvut.ear.privatelib.model.LoginUser;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.web.authentication.NullRememberMeServices;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.ui.Model;
 import cz.cvut.ear.privatelib.model.User;
-import cz.cvut.ear.privatelib.service.SecurityService;
 import cz.cvut.ear.privatelib.service.UserService;
-import cz.cvut.ear.privatelib.validator.UserValidator;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 
+@CrossOrigin(origins = "*", maxAge = 3600)
 @RestController
+@RequestMapping("/users")
 public class UserController {
-    private SecurityService securityService;
-    private final UserService userService;
 
     @Autowired
-    private UserValidator userValidator;
+    private AuthenticationManager authenticationManager;
 
     @Autowired
-    public UserController(UserService userService) {
-        this.userService = userService;
-    }
+    private TokenProvider jwtTokenUtil;
+
+    @Autowired
+    private UserService userService;
+
 
     @GetMapping("/index")
     public String home(){
         return "index";
     }
 
-    @PostMapping(value = "/register/")
-    public ResponseEntity<String> register(@RequestBody User user) {
-        userService.persist(user);
-        //final HttpHeaders headers = RestUtils.createLocationHeaderFromCurrentUri("/current");
-        return ResponseEntity.ok("User registered successfully");
+    @RequestMapping(value="/register", method = RequestMethod.POST)
+    public User saveUser(@RequestBody UserDto user){
+        return userService.save(user);
     }
 
-//    @GetMapping(value = "/register")
-//    public String showRegistrationForm(Model model) {
-//        //model.addAttribute("userForm", new User());
-//        UserDto user = new UserDto();
-//        model.addAttribute("user", user);
-//        return "register";
-//    }
+    @PreAuthorize("hasRole('ADMIN')")
+    @RequestMapping(value="/adminping", method = RequestMethod.GET)
+    public String adminPing(){
+        return "Only Admins Can Read This";
+    }
 
-    /*@PostMapping(value = "/register/save")
-    public String registerUser(@ModelAttribute("userForm") User userForm, BindingResult bindingResult,
-                               Model model){
-        userValidator.validate(userForm, bindingResult);
-        if(bindingResult.hasErrors()){
-            return "register";
-        }
-        userService.persist(userForm);
-        securityService.autoLogin(userForm.getUsername(), userForm.getConfirmPassword());
-        return "redirect:/welcome";
-    } */
+    @PreAuthorize("hasRole('USER')")
+    @RequestMapping(value="/userping", method = RequestMethod.GET)
+    public String userPing(){
+        return "Any User Can Read This";
+    }
 
+    @RequestMapping(value = "/authenticate", method = RequestMethod.POST)
+    public ResponseEntity<?> generateToken(@RequestBody LoginUser loginUser) throws AuthenticationException {
 
-//    @PostMapping("/register/save")
-//    public String registration(@Valid @ModelAttribute("user") UserDto userDto,
-//                               BindingResult result,
-//                               Model model){
-//        User existingUser = userService.findByUsername(userDto.getEmail());
-//
-//        if(existingUser != null && existingUser.getEmail() != null && !existingUser.getEmail().isEmpty()){
-//            result.rejectValue("email", null,
-//                    "There is already an account registered with the same email");
-//        }
-//
-//        if(result.hasErrors()){
-//            model.addAttribute("user", userDto);
-//            return "/register";
-//        }
-//
-//        //userService.persist(userDto);
-//        return "redirect:/register?success";
-//    }
-
-    @RequestMapping(value = "/login", method = RequestMethod.GET)
-    public String login(Model model, String error, String logout) {
-        if(error!= null){
-            model.addAttribute("error", "Username or password is incorrect");
-        }
-        if(logout!= null){
-            model.addAttribute("message", "Logged out success");
-        }
-        return "login";
+        final Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                        loginUser.getUsername(),
+                        loginUser.getPassword()
+                )
+        );
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+        final String token = jwtTokenUtil.generateToken(authentication);
+        return ResponseEntity.ok(new AuthToken(token));
     }
 
     @RequestMapping(value = {"/", "/welcome"}, method = RequestMethod.GET)

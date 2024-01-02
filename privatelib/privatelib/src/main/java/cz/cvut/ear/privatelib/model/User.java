@@ -1,10 +1,11 @@
 package cz.cvut.ear.privatelib.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import javax.persistence.*;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "EAR_USER")
@@ -18,7 +19,6 @@ public class User {
     @GeneratedValue
     private Integer id;
 
-
     @Basic(optional = false)
     @Column(name ="username", nullable = false, unique = true)
     private String username;
@@ -27,21 +27,25 @@ public class User {
     @Column(name ="password", nullable = false)
     private String password;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "role")
-    private Role role;
+    @Column(name = "email")
+    private String email;
 
     @JsonIgnore
     @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private Cart cart;
 
 
-    /*@OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true) //перепроверить скобки
-    private List<Review> reviews;*/
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinTable(name = "USER_ROLES",
+            joinColumns = {
+                    @JoinColumn(name = "USER_ID")
+            },
+            inverseJoinColumns = {
+                    @JoinColumn(name = "ROLE_ID") })
+    private Set<Role> roles;
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true) //перепроверить скобки
+    private List<Review> reviews;
 
-    public User() {
-        this.role = Role.GUEST;
-    }
 
     //GETTERS AND SETTERS
 
@@ -64,13 +68,6 @@ public class User {
         this.password = encoder.encode(password);
     }
 
-    public Role getRole() {
-        return role;
-    }
-
-    public void setRole(Role role) {
-        this.role = role;
-    }
 
     public Cart getCart() {
         return cart;
@@ -80,8 +77,21 @@ public class User {
         this.cart = cart;
     }
 
+    public String getEmail() {
+        return email;
+    }
 
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
+    public Set<Role> getRoles() {
+        return roles;
+    }
+
+    public void setRoles(Set<Role> roles) {
+        this.roles = roles;
+    }
     //*******************************************************
 
 }

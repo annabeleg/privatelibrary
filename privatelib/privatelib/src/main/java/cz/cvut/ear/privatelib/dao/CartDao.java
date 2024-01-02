@@ -2,8 +2,9 @@ package cz.cvut.ear.privatelib.dao;
 
 import cz.cvut.ear.privatelib.model.Cart;
 import cz.cvut.ear.privatelib.model.User;
-import jakarta.persistence.NoResultException;
 import org.springframework.stereotype.Repository;
+
+import javax.persistence.NoResultException;
 
 @Repository
 public class CartDao extends AbstractDao<Cart>{

@@ -1,8 +1,8 @@
 package cz.cvut.ear.privatelib.model;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
+import javax.persistence.*;
+import javax.validation.constraints.Max;
+import javax.validation.constraints.Min;
 
 import java.util.List;
 import java.util.Objects;

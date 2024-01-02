@@ -52,8 +52,9 @@ public class TitleDao extends AbstractDao<Title>{
     public List<Title> findAllTitlesByMultipleAuthors(List<Author> authors){
         Objects.requireNonNull(authors);
         int minAuthorCount = authors.size();
-        return manager.createNamedQuery("Title.findAllByMultipleAuthors", Title.class).setParameter("author", authors)
-                .setParameter("authorCount", minAuthorCount)
+        return manager.createNamedQuery("Title.findAllByMultipleAuthors", Title.class)
+                .setParameter("authors", authors)
+                .setParameter("minAuthorCount", minAuthorCount)
                 .getResultList();
     }
 

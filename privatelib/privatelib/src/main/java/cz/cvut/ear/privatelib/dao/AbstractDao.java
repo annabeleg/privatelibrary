@@ -1,8 +1,10 @@
 package cz.cvut.ear.privatelib.dao;
-import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceException;
 
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+import javax.persistence.PersistenceException;
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
@@ -69,6 +71,11 @@ public abstract class AbstractDao<T> {
         } catch (RuntimeException e) {
             throw new PersistenceException(e);
         }
+    }
+
+    public T save(T entity) {
+        persist(entity);
+        return entity;
     }
 
     public T find(Integer id) {

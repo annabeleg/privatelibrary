@@ -1,52 +1,82 @@
 package cz.cvut.ear.privatelib.service;
 
+import java.util.*;
 import cz.cvut.ear.privatelib.dao.UserDao;
+import cz.cvut.ear.privatelib.dto.UserDto;
 import cz.cvut.ear.privatelib.model.Cart;
 import cz.cvut.ear.privatelib.model.Role;
 import cz.cvut.ear.privatelib.model.User;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Objects;
 
 
-@Service
-public class UserService {
-    private final UserDao userDao;
 
-    private final PasswordEncoder passwordEncoder;
+@Service(value = "userService")
+public class UserService implements UserDetailsService {
 
     @Autowired
-    public UserService(UserDao userDao, PasswordEncoder passwordEncoder) {
-        this.userDao = userDao;
-        this.passwordEncoder = passwordEncoder;
+    private RoleService roleService;
+
+    @Autowired
+    private UserDao userDao;
+
+//    @Autowired
+//    private BCryptPasswordEncoder bcryptEncoder;
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        User user = userDao.findByUsername(username);
+        if(user == null){
+            throw new UsernameNotFoundException("Invalid username or password.");
+        }
+        return new org.springframework.security.core.userdetails.User(user.getUsername(), user.getPassword(), getAuthority(user));
+    }
+
+    public User findOne(String username) {
+        return userDao.findByUsername(username);
     }
 
 
+    private Set<SimpleGrantedAuthority> getAuthority(User user) {
+        Set<SimpleGrantedAuthority> authorities = new HashSet<>();
+        user.getRoles().forEach(role -> {
+            authorities.add(new SimpleGrantedAuthority("ROLE_" + role.getName()));
+        });
+        return authorities;
+    }
+
+    public User save(UserDto user) {
+
+        User nUser = user.getUserFromDto();
+        nUser.setPassword(new BCryptPasswordEncoder().encode(user.getPassword()));
+
+        Role role = roleService.findByName("USER");
+        Set<Role> roleSet = new HashSet<>();
+        roleSet.add(role);
+
+        if(nUser.getEmail().split("@")[1].equals("admin.edu")){
+            role = roleService.findByName("ADMIN");
+            roleSet.add(role);
+        }
+
+        nUser.setRoles(roleSet);
+        return userDao.save(nUser);
+    }
+
+
+
+    //ДО ОБНОВЛЕНИЯ:::::::::::::::::::::::::::: ВОЗМОЖНО УБРАТЬ ПРИДЕТСЯ
     /**
      * Save user in database
      * @param user
      */
-    @Transactional
-    public void persist(User user) {
-        Objects.requireNonNull(user);
-        //give to user encoded password
-        user.encodePassword(passwordEncoder);
-        //role
-        if (user.getRole() == null) {
-            user.setRole(Role.USER); //нужен ли нам класс Constants??
-        }
-        createCart(user);
-        //save
-        userDao.persist(user);
-    }
-
-    public User findByUsername(String username){
-        return userDao.findByUsername(username);
-    }
 
     private void createCart(User user) {
         final Cart cart = new Cart();
@@ -60,11 +90,7 @@ public class UserService {
     }
 
 
-    public Cart getCurrentUserCart() {
-        final User currentUser = SecurityService.getCurrentUser();
-        assert currentUser != null;
-        return currentUser.getCart();
-    }
+
 
 
 }

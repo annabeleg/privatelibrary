@@ -1,12 +1,10 @@
 package cz.cvut.ear.privatelib.model;
 
-import jakarta.persistence.*;
-
+import javax.persistence.*;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+
+
 
 @Entity
 public class Reservation {

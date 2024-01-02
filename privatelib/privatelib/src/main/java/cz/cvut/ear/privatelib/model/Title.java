@@ -1,10 +1,12 @@
 package cz.cvut.ear.privatelib.model;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import org.hibernate.annotations.AnyDiscriminator;
+import javax.persistence.*;
 
+import javax.persistence.Entity;
+import javax.persistence.NamedQueries;
+import javax.persistence.NamedQuery;
+import javax.validation.constraints.Max;
+import javax.validation.constraints.Min;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;

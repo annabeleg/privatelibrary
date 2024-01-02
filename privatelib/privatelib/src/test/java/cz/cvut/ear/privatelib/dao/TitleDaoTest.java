@@ -1,25 +1,6 @@
 package cz.cvut.ear.privatelib.dao;
 
-import cz.cvut.ear.privatelib.PrivateLibraryApplication;
-import cz.cvut.ear.privatelib.environment.Generator;
-import cz.cvut.ear.privatelib.model.Genre;
-import cz.cvut.ear.privatelib.model.Title;
-import cz.cvut.ear.privatelib.service.SystemInitializer;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.FilterType;
-import org.springframework.test.context.ActiveProfiles;
-
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-
 import static cz.cvut.ear.privatelib.environment.Generator.randomInt;
-import static org.junit.jupiter.api.Assertions.*;
 /*
 @DataJpaTest
 @ComponentScan(basePackageClasses = PrivateLibraryApplication.class, excludeFilters = {

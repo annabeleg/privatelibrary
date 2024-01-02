@@ -1,8 +1,9 @@
 package cz.cvut.ear.privatelib.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
 
+import javax.persistence.*;
+import javax.persistence.Entity;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
