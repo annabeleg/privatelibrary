@@ -1,13 +1,8 @@
 package cz.cvut.ear.privatelib.model;
 
 import javax.persistence.*;
-
-import javax.persistence.Entity;
-import javax.persistence.NamedQueries;
-import javax.persistence.NamedQuery;
 import javax.validation.constraints.Max;
 import javax.validation.constraints.Min;
-import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -35,6 +30,8 @@ public class Title { //main class of Books, represent certain book on the websit
     @Basic(optional = false)
     @Column(nullable = false)
     private String nameOfBook;
+
+
 
     //**
     @Column(nullable = false)
@@ -140,6 +137,14 @@ public class Title { //main class of Books, represent certain book on the websit
 
     public void setGenre(Genre genre) {
         this.genre = genre;
+    }
+
+    public String getPublishier() {
+        return publishier;
+    }
+
+    public void setPublishier(String publishier) {
+        this.publishier = publishier;
     }
 
     public Integer getId() {

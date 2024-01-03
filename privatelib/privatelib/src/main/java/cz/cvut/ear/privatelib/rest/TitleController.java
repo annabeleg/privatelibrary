@@ -1,10 +1,11 @@
 package cz.cvut.ear.privatelib.rest;
 
+import cz.cvut.ear.privatelib.dto.TitleDto;
 import cz.cvut.ear.privatelib.model.Title;
 import cz.cvut.ear.privatelib.service.TitleService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -35,9 +36,12 @@ public class TitleController {
      */
     //@PreAuthorize("hasRole('ADMIN')") расскоминтируем как проверим что работает без этого
     @PostMapping("/create")
-    public ResponseEntity<Title> createTitle(@RequestBody Title title) {
-        titleService.persist(title);
-        return ResponseEntity.ok(title);
+    public ResponseEntity<Title> createTitle(@RequestBody TitleDto title) {
+//        Title newTitle = title.getTitleFromDto();
+//        titleService.persist(newTitle);
+//        return ResponseEntity.ok(newTitle);
+        Title createdTitle = titleService.persist(title);
+        return new ResponseEntity<>(createdTitle, HttpStatus.CREATED);
     }
 
     /**

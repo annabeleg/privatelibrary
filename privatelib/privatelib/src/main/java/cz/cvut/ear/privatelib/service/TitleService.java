@@ -1,6 +1,7 @@
 package cz.cvut.ear.privatelib.service;
 
 import cz.cvut.ear.privatelib.dao.TitleDao;
+import cz.cvut.ear.privatelib.dto.TitleDto;
 import cz.cvut.ear.privatelib.model.Author;
 import cz.cvut.ear.privatelib.model.Genre;
 import cz.cvut.ear.privatelib.model.Title;
@@ -8,6 +9,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.EntityManager;
+import javax.persistence.EntityNotFoundException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -15,6 +19,9 @@ import java.util.Objects;
 public class TitleService {
 
     private final TitleDao dao;
+
+    @Autowired
+    private EntityManager entityManager;
 
     @Autowired
     public TitleService(TitleDao dao) {
@@ -44,8 +51,26 @@ public class TitleService {
     }
 
     @Transactional
-    public void persist(Title title){
-        dao.persist(title);
+    public Title persist(TitleDto title){
+        Genre genre = entityManager.find(Genre.class, title.getGenreId());
+        if (genre == null) {
+            throw new EntityNotFoundException("Genre not found for ID: " + title.getGenreId());
+        }
+
+        List<Author> authors = new ArrayList<>();
+        for (Integer authorId : title.getAuthorIds()) {
+            Author author = entityManager.find(Author.class, authorId);
+            if (author != null) {
+                authors.add(author);
+            } else {
+                throw new EntityNotFoundException("Author not found for ID: " + authorId);
+            }
+        }
+
+        Title newtitle = title.getTitleFromDto();
+        newtitle.setGenre(genre);
+        newtitle.setAuthors(authors);
+        return dao.save(newtitle);
     }
 
     @Transactional
