@@ -23,12 +23,9 @@ public class TitleController {
      * @return title(book)
      */
     @GetMapping(value = "/{id}")
-    public Title getTitleById(@PathVariable Integer id) {
-        final Title t = titleService.getEntityById(id);
-        /*if (t == null) {
-            throw NotFoundException.create("Product", id);
-        } */
-        return t;
+    public ResponseEntity<Title> getTitleById(@PathVariable Integer id) {
+        Title title = titleService.getEntityById(id);
+        return ResponseEntity.ok(title);
     }
 
     /**
@@ -36,7 +33,7 @@ public class TitleController {
      * @param title book to add
      * @return
      */
-    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    //@PreAuthorize("hasRole('ADMIN')") расскоминтируем как проверим что работает без этого
     @PostMapping("/create")
     public ResponseEntity<Title> createTitle(@RequestBody Title title) {
         titleService.persist(title);
@@ -48,15 +45,15 @@ public class TitleController {
      * @param id id of book to remove
      * @return
      */
-    @PreAuthorize("hasRole('LIBRARIAN')")
+    //@PreAuthorize("hasRole('ADMIN')") расскоминтируем как проверим что работает без этого
     @DeleteMapping("delete/{id}")
-    public ResponseEntity<String> removeTitleById(@PathVariable Integer id) {
-        Title titleToDelete = titleService.getEntityById(id);
-        if (titleToDelete == null) {
-            return ResponseEntity.notFound().build();
+    public ResponseEntity<Void> removeTitleById(@PathVariable Integer id) {
+        Title title = titleService.getEntityById(id);
+        if (title == null) {
+            return ResponseEntity.notFound().build(); // Если книга не найдена, возвращаем 404
         }
-        titleService.remove(titleToDelete);
-        return ResponseEntity.ok("Title removed successfully");
+        titleService.remove(title); // Удаление книги
+        return ResponseEntity.noContent().build();
     }
 
     /*
