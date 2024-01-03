@@ -52,6 +52,7 @@ public class UserService implements UserDetailsService {
         return authorities;
     }
 
+    @Transactional
     public User save(UserDto user) {
 
         User nUser = user.getUserFromDto();
