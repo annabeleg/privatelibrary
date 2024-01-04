@@ -14,8 +14,8 @@ import java.util.Objects;
 public class Cart {
 
     @Id
-    @GeneratedValue
-    private Integer cartId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
 
     @OneToMany(cascade = CascadeType.MERGE, orphanRemoval = true)
@@ -50,7 +50,7 @@ public class Cart {
         boolean bookFound = false;
         for (Book cartBook : items) {
             if(cartBook.getTitle().getId().equals(book.getTitle().getId())) {
-                cartBook.setNumberOfItems(cartBook.getNumberOfItems() + 1);
+                book.getTitle().setNumberOfFreeItems(book.getTitle().getNumberOfFreeItems() - 1);
                 bookFound = true;
                 break;
             }

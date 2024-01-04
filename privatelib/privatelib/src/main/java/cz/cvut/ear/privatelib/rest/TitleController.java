@@ -1,7 +1,9 @@
 package cz.cvut.ear.privatelib.rest;
 
 import cz.cvut.ear.privatelib.dto.TitleDto;
+import cz.cvut.ear.privatelib.model.Book;
 import cz.cvut.ear.privatelib.model.Title;
+import cz.cvut.ear.privatelib.service.BookService;
 import cz.cvut.ear.privatelib.service.TitleService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -12,10 +14,12 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/titles")
 public class TitleController {
     private final TitleService titleService;
+    private final BookService bookservice;
 
     @Autowired
-    public TitleController(TitleService titleService) {
+    public TitleController(TitleService titleService, BookService bookservice) {
         this.titleService = titleService;
+        this.bookservice = bookservice;
     }
 
     /**
@@ -41,6 +45,11 @@ public class TitleController {
 //        titleService.persist(newTitle);
 //        return ResponseEntity.ok(newTitle);
         Title createdTitle = titleService.persist(title);
+//        Book book = new Book();
+//        book.setTitle(createdTitle);
+//        for(int i = 0; i < title.getNumbersOfItems(); i++) {
+//            bookservice.persist(book);
+//        }
         return new ResponseEntity<>(createdTitle, HttpStatus.CREATED);
     }
 

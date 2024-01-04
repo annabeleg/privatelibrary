@@ -42,16 +42,18 @@ public class Title { //main class of Books, represent certain book on the websit
     @Column(nullable = false)
     private String descriptionOfBook;
 
-    //**
-    @Min(1)
-    @Max(5)
-    private Integer ratingOfBook;
 
 
     //**
     @Basic(optional = false)
     @Column(nullable = false)
     private Integer numberOfItems;
+
+
+
+    @Basic(optional = false)
+    @Column(nullable = false)
+    private Integer numberOfFreeItems;
 
     //**
     @Basic(optional = false)
@@ -147,9 +149,19 @@ public class Title { //main class of Books, represent certain book on the websit
         this.publishier = publishier;
     }
 
+    public Integer getNumberOfFreeItems() {
+        return numberOfFreeItems;
+    }
+
+    public void setNumberOfFreeItems(Integer numberOfFreeItems) {
+        this.numberOfFreeItems = numberOfFreeItems;
+    }
+
     public Integer getId() {
         return id;
     }
+
+
 
     public void setId(Integer id) {
         this.id = id;

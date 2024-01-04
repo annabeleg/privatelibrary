@@ -11,13 +11,8 @@ public class Book { //думаю, что этот класс лучше не д�
 
     //**
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-
-
-    @Basic(optional = false)
-    @Column(nullable = false)
-    private Integer numberOfItems;
 
 
     @ManyToOne(optional = false)
@@ -62,13 +57,7 @@ public class Book { //думаю, что этот класс лучше не д�
         this.loaned = loaned;
     }
 
-    public Integer getNumberOfItems() {
-        return numberOfItems;
-    }
 
-    public void setNumberOfItems(Integer numberOfItems) {
-        this.numberOfItems = numberOfItems;
-    }
 
     //*************************************************************
 

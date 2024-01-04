@@ -15,6 +15,7 @@ public class TitleDto {
     private String descriptionOfBook;
     private Integer publicationYear;
     private Integer numbersOfItems;
+    private Integer numbersOfFreeItems;
     private Integer genreId;
     private List<Integer> authorIds;
 
@@ -24,6 +25,7 @@ public class TitleDto {
         title.setPublishier(publishier);
         title.setDescriptionOfBook(descriptionOfBook);
         title.setNumberOfItems(numbersOfItems);
+        title.setNumberOfFreeItems(numbersOfFreeItems);
         title.setPublicationYear(publicationYear);
 
         return title;

@@ -40,10 +40,10 @@ public class CartService {
         cart.addBookToReservationCart(book);
         //update book amount in cart
         final Title title = book.getTitle();
-        if(title.getNumberOfItems() < book.getNumberOfItems()) {
+        if(title.getNumberOfFreeItems() < 1) {
             throw new RuntimeException(); //здесь другая ошибка должна быть, надо сменить потом
         }
-        title.setNumberOfItems(title.getNumberOfItems() - book.getNumberOfItems());
+        title.setNumberOfItems(title.getNumberOfItems() - 1);
         titleDao.update(title);
         //*************************
         dao.update(cart);
@@ -61,7 +61,7 @@ public class CartService {
         cart.removeBookFromReservationCart(bookToRemove);
         //update book amount in cart
         final Title title = bookToRemove.getTitle();
-        title.setNumberOfItems(title.getNumberOfItems() + bookToRemove.getNumberOfItems());
+        title.setNumberOfFreeItems(title.getNumberOfFreeItems() + 1);
         titleDao.update(title);
         //**************************
         dao.update(cart);
