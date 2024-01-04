@@ -6,7 +6,6 @@ import cz.cvut.ear.privatelib.model.Title;
 import cz.cvut.ear.privatelib.service.AuthorService;
 import cz.cvut.ear.privatelib.service.TitleService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -30,17 +29,19 @@ public class AuthorController {
         return authorService.findAll();
     }
 
-    @PreAuthorize("hasRole('ROLE_LIBRARIAN')")
-    @PostMapping//тут че в скобках написать
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/create")
     public ResponseEntity<Void> createAuthor(@RequestBody Author author) {
         authorService.persist(author);
         return ResponseEntity.ok().build();
     }
 
+    //нужно ли вообще нам єти функции????? теперь
+    // просто когда добавляешь книгу то сразу єта таблица заполняеться
     //id или сам title забрасывать?
     //(просто заметки для себя, не обращай внимание)
-    @PreAuthorize("hasRole('ROLE_LIBRARIAN')")
-    @PostMapping("/{authorId}/titles")
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/{authorId}/titles/{titleId}")
     public ResponseEntity<Void> addTitleToAuthor(@PathVariable Integer authorId, @PathVariable Integer titleId) {
         final Author author = authorService.getAuthorById(authorId);
         final Title title = titleService.getEntityById(titleId);
@@ -48,7 +49,7 @@ public class AuthorController {
         return ResponseEntity.ok().build();
     }
 
-    @PreAuthorize("hasRole('ROLE_LIBRARIAN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{authorId}/titles/{titleId}")
     public ResponseEntity<Void> removeTitleFromAuthor(@PathVariable Integer authorId, @PathVariable Integer titleId) {
         final Author author = authorService.getAuthorById(authorId);

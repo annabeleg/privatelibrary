@@ -1,6 +1,5 @@
 package cz.cvut.ear.privatelib.service;
 
-import java.util.*;
 import cz.cvut.ear.privatelib.dao.UserDao;
 import cz.cvut.ear.privatelib.dto.UserDto;
 import cz.cvut.ear.privatelib.model.Cart;
@@ -14,6 +13,9 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.HashSet;
+import java.util.Set;
 
 
 

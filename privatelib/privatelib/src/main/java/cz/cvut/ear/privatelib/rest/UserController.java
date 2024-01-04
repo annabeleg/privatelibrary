@@ -5,6 +5,9 @@ import cz.cvut.ear.privatelib.config.TokenProvider;
 import cz.cvut.ear.privatelib.dto.UserDto;
 import cz.cvut.ear.privatelib.model.AuthToken;
 import cz.cvut.ear.privatelib.model.LoginUser;
+import cz.cvut.ear.privatelib.model.User;
+import cz.cvut.ear.privatelib.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -13,10 +16,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.ui.Model;
-import cz.cvut.ear.privatelib.model.User;
-import cz.cvut.ear.privatelib.service.UserService;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 

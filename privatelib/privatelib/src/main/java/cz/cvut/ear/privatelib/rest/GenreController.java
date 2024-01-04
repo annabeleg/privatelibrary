@@ -1,7 +1,6 @@
 package cz.cvut.ear.privatelib.rest;
 
 
-import cz.cvut.ear.privatelib.model.Author;
 import cz.cvut.ear.privatelib.model.Genre;
 import cz.cvut.ear.privatelib.model.Title;
 import cz.cvut.ear.privatelib.service.GenreService;
@@ -28,15 +27,15 @@ public class GenreController {
         return genreService.findAll();
     }
 
-    @PreAuthorize("hasRole('ROLE_LIBRARIAN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<Void> createGenre(@RequestBody Genre genre) {
         genreService.persist(genre);
         return ResponseEntity.ok().build();
     }
 
-    @PreAuthorize("hasRole('ROLE_LIBRARIAN')")
-    @PostMapping("/{genreId}/titles")
+//    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/{genreId}/title/{titleId}")
     public ResponseEntity<Void> addTitleToGenre(@PathVariable Integer genreId, @PathVariable Integer titleId) {
         final Genre genre = genreService.getGenreById(genreId);
         final Title title = titleService.getEntityById(titleId);
@@ -44,8 +43,8 @@ public class GenreController {
         return ResponseEntity.ok().build();
     }
 
-    @PreAuthorize("hasRole('ROLE_LIBRARIAN')")
-    @DeleteMapping("/{authorId}/titles/{titleId}")
+    @PreAuthorize("hasRole('ADMIN')")
+    @DeleteMapping("/{authorId}/title/{titleId}")
     public ResponseEntity<Void> removeTitleFromGenre(@PathVariable Integer genreId, @PathVariable Integer titleId) {
         final Genre genre = genreService.getGenreById(genreId);
         final Title titleToRemove = titleService.getEntityById(titleId);
