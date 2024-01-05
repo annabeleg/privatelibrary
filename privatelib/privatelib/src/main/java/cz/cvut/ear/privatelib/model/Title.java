@@ -42,17 +42,14 @@ public class Title { //main class of Books, represent certain book on the websit
     @Column(nullable = false)
     private String descriptionOfBook;
 
-
-
     //**
     @Basic(optional = false)
-    @Column(nullable = false)
+    @Column
     private Integer numberOfItems;
 
 
-
     @Basic(optional = false)
-    @Column(nullable = false)
+    @Column(columnDefinition = "int default 0")
     private Integer numberOfFreeItems;
 
     //**
