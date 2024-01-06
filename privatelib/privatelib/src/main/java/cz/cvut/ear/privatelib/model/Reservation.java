@@ -71,6 +71,10 @@ public class Reservation {
         this.customer = customer;
     }
 
+    public void addBook(Book book) {
+        items.add(book);
+    }
+
     //*****************************************
 
 

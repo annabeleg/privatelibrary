@@ -49,7 +49,7 @@ public class Title { //main class of Books, represent certain book on the websit
 
 
     @Basic(optional = false)
-    @Column(columnDefinition = "int default 0")
+    @Column
     private Integer numberOfFreeItems;
 
     //**

@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/titles")
 public class TitleController {
@@ -45,11 +47,12 @@ public class TitleController {
 //        titleService.persist(newTitle);
 //        return ResponseEntity.ok(newTitle);
         Title createdTitle = titleService.persist(title);
-//        Book book = new Book();
-//        book.setTitle(createdTitle);
-//        for(int i = 0; i < title.getNumbersOfItems(); i++) {
-//            bookservice.persist(book);
-//        }
+
+        for(int i = 0; i < title.getNumbersOfItems(); i++) {
+            Book book = new Book();
+            book.setTitle(createdTitle);
+            bookservice.persist(book);
+        }
         return new ResponseEntity<>(createdTitle, HttpStatus.CREATED);
     }
 
@@ -69,10 +72,10 @@ public class TitleController {
         return ResponseEntity.noContent().build();
     }
 
-    /*
-    @GetMapping("/titles")
+
+    @GetMapping
     public List<Title> getTitles() {
         return titleService.findAll();
     }
-    */
+
 }

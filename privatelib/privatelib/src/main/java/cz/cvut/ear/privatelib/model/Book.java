@@ -9,9 +9,9 @@ import javax.persistence.*;
 //@PrimaryKeyJoinColumn(name = "book_id")
 public class Book { //думаю, что этот класс лучше не делать наследником Title, сделаем лучше просто связь с ним
 
-    //**
+
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue
     private Integer id;
 
 

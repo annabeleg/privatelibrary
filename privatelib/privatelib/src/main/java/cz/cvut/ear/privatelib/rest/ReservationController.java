@@ -23,13 +23,15 @@ public class ReservationController {
         this.userService = userService;
     }
 
-    public ResponseEntity<Void> createReservation(@RequestBody(required = false) Cart cart) {
-        final Cart forReservation = cart;
-        final Reservation reservation = reservationService.create(forReservation);
+    @PostMapping(value = "/create")
+    public ResponseEntity<Void> createReservation() {
+
+        final Reservation reservation = reservationService.create();
         final HttpHeaders headers = RestUtils.createLocationHeaderFromCurrentUri("/{id}", reservation.getId());
         return new ResponseEntity<>(headers, HttpStatus.CREATED);
     }
 
+    // только юзер которьій сделал и админ
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public Reservation getReservation(@PathVariable Integer id) {
         final Reservation order = reservationService.find(id);
@@ -39,4 +41,11 @@ public class ReservationController {
         }
         return order;
     }
+
+//    @DeleteMapping(value = "/{id}/delete")
+//    public void deleteReservation(@PathVariable Integer id) {
+//        Reservation reservation = reservationService.find(id);
+//        reservationService.delete(reservation);
+//    }
+
 }

@@ -1,5 +1,6 @@
 package cz.cvut.ear.privatelib.rest;
 
+import cz.cvut.ear.privatelib.dto.BookDto;
 import cz.cvut.ear.privatelib.model.Book;
 import cz.cvut.ear.privatelib.model.Cart;
 import cz.cvut.ear.privatelib.service.CartService;
@@ -26,6 +27,12 @@ public class CartController {
      * Adds a certain book to cart
      * @param bookToAdd
      */
+
+    @PostMapping(value = "/book_items", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseStatus(HttpStatus.CREATED)
+    public void addBook(@RequestBody BookDto bookToAdd) {
+        cartService.addBook(bookToAdd);
+    }
     /* @PutMapping(value = "/book_items", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void addBook(@RequestBody Book bookToAdd) {
@@ -37,13 +44,12 @@ public class CartController {
     //пофиксить ошибку позже
     /**
      * Remove a certain book from cart
-     * @param bookToAdd
+     * @param book
      */
-    /*@PutMapping(value = "/book_items", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public void addBook(@RequestBody Book bookToAdd) {
-        final Cart cart = userService.getCurrentUserCart();
-        cartService.removeBook(cart, bookToAdd);
-    } */
+    @PutMapping(value = "/book_items", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public void removeBook(@RequestBody BookDto book) {
+        cartService.removeBook( book);
+    }
 
 
 }

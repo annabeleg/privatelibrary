@@ -16,7 +16,7 @@ import java.util.Set;
 public class User {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue
     private Integer id;
 
     @Basic(optional = false)
@@ -30,9 +30,9 @@ public class User {
     @Column(name = "email")
     private String email;
 
-    @JsonIgnore
-    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
-    private Cart cart;
+//    @JsonIgnore
+//    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
+//    private Cart cart;
 
 
     @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
@@ -69,13 +69,13 @@ public class User {
     }
 
 
-    public Cart getCart() {
-        return cart;
-    }
+//    public Cart getCart() {
+//        return cart;
+//    }
 
-    public void setCart(Cart cart) {
-        this.cart = cart;
-    }
+//    public void setCart(Cart cart) {
+//        this.cart = cart;
+//    }
 
     public String getEmail() {
         return email;
