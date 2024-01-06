@@ -34,7 +34,6 @@ A distributed library database system stores the following information:
 ♦ Availability status of items, indicating the number of copies available and those currently checked out.
 ♦ User/Librarian profiles: the system maintains customer profiles, recording details such as user identification codes and user names.
 ♦ Reservation records: includes user details (userId), bookId, date of reservation, its own id, etc.
-♦ Notifications (their types and text).
 ♦ Loan records: once the reservation is confirmed, the user must come to pick up the book. After the user picks up the book, the librarian records it in the system and the time report starts. The loan includes: userId + taken books + due date, etc.
 
 2.2 Project constraints
@@ -52,5 +51,62 @@ The Librarian should be able to do the following functions:
 - approve/cancel reservations
 - add/remove books
 
+
+
+
+
+
+
+
+Guide how to install and start program
+ - You need to install this project on your computer and just start it.
+ - For testing requests you need to open Postman and write url and sometimes some data and/or jwt token for authentification
+    - POST http://localhost:8080/users/register - register user - u can use these data
+    {
+        "username": "username",
+        "password": "password",
+        "email": "cvut@cvut.cz"
+    }
+    register admin - u need to have @admin.edu email to be an admin
+
+
+    - POST http://localhost:8080/users/authenticate - login - request will give you token that later you will use to send request
+    - GET http://localhost:8080/users/adminping or http://localhost:8080/users/userping - pings for login user or admin
+    - http://localhost:8080/api/titles
+        - GET - get all titles
+        - GET /{id} - get title by id
+        - POST /create - create title
+        (send
+                  "nameOfBook": String,
+                  "descriptionOfBook": String,
+                  "publishier": String,
+                  "numbersOfItems": int,
+                  "numbersOfFreeItems": int,
+                  "publicationYear":  1000 < int < 2024,
+                  "genreId": (int),
+                  "authorIds": List<int> )
+        - DELETE /delete/{id} - delete title
+    - http://localhost:8080/api/authors
+        - GET - get all authors
+        - POST /{id}/titles - add title to author ("name" (Strinng))
+        - POST /create - create an author
+        - DELETE /{authorId}/titles/{titleId} - delete title from author
+    - http://localhost:8080/api/genres
+        - GET - get all genres
+        - POST - create genre (send "nameOfGenre" (String) )
+        - POST /{genreId}/title/{titleId} - add title to genre
+        - DELETE {genreId}/title/{titleId} - delete title from genre
+        - GET /{genreId}/genres - get genre by id
+    - http://localhost:8080/api/cart
+        - POST /book_items - add book to cart ("name" (String))
+        - PUT //book_items - remove book from cart
+    Loan and REservation дописать
+
+
+
+
+
+ Vyzkoušeli jsme dto - je pohodlnějsí pro větší Entity. Taky web security - напиши что то здесью.
+ A taky pouzili jsme utilitu pro login Usera - je velmi jednoduché zjištění usera.
 
 

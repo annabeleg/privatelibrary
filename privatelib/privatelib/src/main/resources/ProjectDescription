@@ -15,5 +15,3 @@ content summary and picture of the book.  + remove books from Library.          
 * Library status overview: display a list of all books in the Library
 (and showing which books are currently available, which are lent out, which are reserved).
 
-* Automatic Notifications: implemented a reminder system for users
-to return borrowed items after a specified period (ex. 1 month).
