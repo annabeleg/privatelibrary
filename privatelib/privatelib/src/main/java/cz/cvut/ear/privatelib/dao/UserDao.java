@@ -28,15 +28,5 @@ public class UserDao extends AbstractDao<User> {
         return user;
     }
 
-    //не знаю, работает ли, и нужно ли?
 
-    /*
-    public User findById(Integer userId){
-        try {
-            return manager.createNamedQuery("User.findById", User.class).setParameter("userId", userId)
-                    .getSingleResult();
-        } catch (NoResultException e) {
-            return null;
-        }
-    } */
 }

@@ -33,36 +33,4 @@ public class Loan {
     private int days;
 
 
-
-    public Date getDueDate() {
-        return dueDate;
-    }
-
-    public void setDueDate(Date dueDate) {
-        this.dueDate = dueDate;
-    }
-
-    public Boolean getReturned() {
-        return returned;
-    }
-
-    public void setReturned(Boolean returned) {
-        this.returned = returned;
-    }
-
-    public Boolean getOverDue() {
-        return overDue;
-    }
-
-    public void setOverDue(Boolean overDue) {
-        this.overDue = overDue;
-    }
-
-    public int getDays() {
-        return days;
-    }
-
-    public void setDays(int days) {
-        this.days = days;
-    }
 }

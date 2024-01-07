@@ -31,8 +31,6 @@ public class Title { //main class of Books, represent certain book on the websit
     @Column(nullable = false)
     private String nameOfBook;
 
-
-
     //**
     @Column(nullable = false)
     private String publishier;
@@ -67,6 +65,7 @@ public class Title { //main class of Books, represent certain book on the websit
     //** Genre connection
     @ManyToOne
     @JoinColumn
+    @OrderBy("nameOfGenre ASC")
     private Genre genre;
 
     //?????

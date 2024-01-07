@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/reservations")
@@ -36,8 +37,7 @@ public class ReservationController {
     public Reservation getReservation(@PathVariable Integer id) {
         final Reservation reservation = reservationService.find(id);
         if (reservation == null) {
-            //Нужен exception - пиздим или нет?
-            throw new RuntimeException();
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservation not found");
         }
         return reservation;
     }
@@ -46,8 +46,7 @@ public class ReservationController {
     public void deleteReservation(@PathVariable Integer id) {
         Reservation reservation = reservationService.find(id);
         if (reservation == null) {
-            //Нужен exception - пиздим или нет?
-            throw new RuntimeException();
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Reservation not found");
         }
         reservationService.delete(reservation);
     }
