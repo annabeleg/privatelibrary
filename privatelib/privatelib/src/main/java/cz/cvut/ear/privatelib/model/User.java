@@ -43,7 +43,8 @@ public class User {
             inverseJoinColumns = {
                     @JoinColumn(name = "ROLE_ID") })
     private Set<Role> roles;
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true) //перепроверить скобки
+
+    @OneToMany(mappedBy = "user") //перепроверить скобки
     private List<Review> reviews;
 
 
@@ -92,6 +93,15 @@ public class User {
     public void setRoles(Set<Role> roles) {
         this.roles = roles;
     }
+
+    public List<Review> getReviews() {
+        return reviews;
+    }
+
+    public void setReviews(List<Review> reviews) {
+        this.reviews = reviews;
+    }
+
     //*******************************************************
 
 }

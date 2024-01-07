@@ -4,6 +4,7 @@ import cz.cvut.ear.privatelib.dao.UserDao;
 import cz.cvut.ear.privatelib.dto.UserDto;
 import cz.cvut.ear.privatelib.model.Cart;
 import cz.cvut.ear.privatelib.model.Role;
+import cz.cvut.ear.privatelib.model.Title;
 import cz.cvut.ear.privatelib.model.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 
@@ -29,8 +31,6 @@ public class UserService implements UserDetailsService {
     @Autowired
     private UserDao userDao;
 
-//    @Autowired
-//    private BCryptPasswordEncoder bcryptEncoder;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
@@ -45,6 +45,10 @@ public class UserService implements UserDetailsService {
         return userDao.findByUsername(username);
     }
 
+    @Transactional(readOnly = true)
+    public User getUserById(Integer id) {
+        return userDao.find(id);
+    }
 
     private Set<SimpleGrantedAuthority> getAuthority(User user) {
         Set<SimpleGrantedAuthority> authorities = new HashSet<>();
@@ -73,7 +77,20 @@ public class UserService implements UserDetailsService {
         return userDao.save(nUser);
     }
 
+    @Transactional
+    public User update(UserDto userDto) {
+        User existingUser = userDao.findByUsername(userDto.getUsername());
 
+        if (existingUser == null) {
+            throw new RuntimeException("User not found with username: " + userDto.getUsername());
+        }
+
+        existingUser.setUsername(userDto.getUsername());
+        existingUser.setPassword(new BCryptPasswordEncoder().encode(userDto.getPassword()));
+        existingUser.setEmail(userDto.getEmail());
+
+        return userDao.update(existingUser);
+    }
 
     //ДО ОБНОВЛЕНИЯ:::::::::::::::::::::::::::: ВОЗМОЖНО УБРАТЬ ПРИДЕТСЯ
     /**

@@ -4,7 +4,11 @@ import cz.cvut.ear.privatelib.model.Genre;
 import cz.cvut.ear.privatelib.model.Review;
 import cz.cvut.ear.privatelib.model.Title;
 import cz.cvut.ear.privatelib.model.User;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Objects;
@@ -28,5 +32,10 @@ public class ReviewDao extends AbstractDao<Review> {
                 .setParameter("title", title)
                 .getResultList();
     }
+
+//    public List<Review> findAllReviews() {
+//        return manager.createQuery("SELECT r FROM Review r", Review.class)
+//                .getResultList();
+//    }
 
 }

@@ -38,8 +38,6 @@ public class AuthorController {
 
     //нужно ли вообще нам єти функции????? теперь
     // просто когда добавляешь книгу то сразу єта таблица заполняеться
-    //id или сам title забрасывать?
-    //(просто заметки для себя, не обращай внимание)
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/{authorId}/titles/{titleId}")
     public ResponseEntity<Void> addTitleToAuthor(@PathVariable Integer authorId, @PathVariable Integer titleId) {

@@ -26,7 +26,6 @@ public class ReservationController {
 
     @PostMapping(value = "/create")
     public ResponseEntity<Void> createReservation() {
-
         final Reservation reservation = reservationService.create();
         final HttpHeaders headers = RestUtils.createLocationHeaderFromCurrentUri("/{id}", reservation.getId());
         return new ResponseEntity<>(headers, HttpStatus.CREATED);

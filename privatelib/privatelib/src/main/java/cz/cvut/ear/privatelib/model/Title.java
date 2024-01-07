@@ -68,11 +68,9 @@ public class Title { //main class of Books, represent certain book on the websit
     @OrderBy("nameOfGenre ASC")
     private Genre genre;
 
-    //?????
-    /*
-    @OneToMany(mappedBy = "title", cascade = CascadeType.ALL, orphanRemoval = true) //пересмотреть херню в скобках
-    @JoinColumn(name = "review_id")
-    private List<Review> reviews; */
+
+    @OneToMany(mappedBy = "title")
+    private List<Review> reviews;
 
     private Boolean removed = false;
     public Title() {}
@@ -157,7 +155,13 @@ public class Title { //main class of Books, represent certain book on the websit
         return id;
     }
 
+    public List<Review> getReviews() {
+        return reviews;
+    }
 
+    public void setReviews(List<Review> reviews) {
+        this.reviews = reviews;
+    }
 
     public void setId(Integer id) {
         this.id = id;

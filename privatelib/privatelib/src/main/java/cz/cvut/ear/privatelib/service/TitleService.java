@@ -43,7 +43,6 @@ public class TitleService {
         return dao.findAllTitlesBySingleAuthor(author);
     }
 
-    //add findAllTitlesByMultipleAuthors
 
     @Transactional(readOnly = true)
     public Title getEntityById(Integer id){

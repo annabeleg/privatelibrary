@@ -31,7 +31,6 @@ public class CartService {
         this.bookService = bookService;
     }
 
-    //возможно, нужно будет убрать потом, нет надобности
     @Transactional(readOnly = true)
     public Cart findByOwner(User owner) {
         return dao.findByOwner(owner);

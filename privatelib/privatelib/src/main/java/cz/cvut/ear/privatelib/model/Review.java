@@ -19,33 +19,26 @@ import java.util.Objects;
 })
 public class Review {
 
-    //**
     @Id
     @GeneratedValue
     private Integer id;
 
-    //**
     @Basic(optional = false)
     @Column(nullable = false)
     @Min(1)
     @Max(5)
     private Integer rating;
 
-    //**
     @Column(columnDefinition = "TEXT")
     private String comment;
 
-
-    //?????
     @ManyToOne
-    @JoinColumn(nullable = false)
+    @JoinColumn(name = "title_id")
     private Title title;
 
-    //????
     @ManyToOne
     @JoinColumn(nullable = false)
     private User user;
-
 
     //GETTERS AND SETTERS
     public Integer getRating() {
@@ -81,6 +74,13 @@ public class Review {
         this.user = user;
     }
 
+    public Title getTitle() {
+        return title;
+    }
+
+    public void setTitle(Title title) {
+        this.title = title;
+    }
     //***************************************************************
 
 

@@ -34,11 +34,6 @@ public class UserController {
     private UserService userService;
 
 
-    @GetMapping("/index")
-    public String home(){
-        return "index";
-    }
-
     @RequestMapping(value="/register", method = RequestMethod.POST)
     public User saveUser(@RequestBody UserDto user){
         return userService.save(user);
@@ -70,13 +65,4 @@ public class UserController {
         return ResponseEntity.ok(new AuthToken(token));
     }
 
-    @RequestMapping(value = {"/", "/welcome"}, method = RequestMethod.GET)
-    public String welcome(Model model) {
-        return "welcome";
-    }
-
-    @RequestMapping(value = "/admin", method = RequestMethod.GET)
-    public String admin(Model model){
-        return "admin";
-    }
 }
