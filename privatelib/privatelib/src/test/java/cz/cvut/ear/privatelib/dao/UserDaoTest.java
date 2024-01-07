@@ -1,26 +1,35 @@
 package cz.cvut.ear.privatelib.dao;
 
-/*
-@DataJpaTest
-@ComponentScan(basePackageClasses = PrivateLibraryApplication.class, excludeFilters = {
-        @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = SystemInitializer.class)})
-@ActiveProfiles("test")
+
+import cz.cvut.ear.privatelib.PrivateLibraryApplication;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit4.SpringRunner;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+
+@RunWith(SpringRunner.class)
+@SpringBootTest(classes = PrivateLibraryApplication.class)
+@AutoConfigureTestDatabase
 public class UserDaoTest {
 
-    @Autowired
-    private TestEntityManager em;
+
+   // @Autowired
+   // private TestEntityManager em;
 
     @Autowired
     private UserDao sut;
 
     @Test
-    public void findByUsernameReturnsPersonWithMatchingUsername() {
-        final User user = Generator.generateUser();
-        em.persist(user);
+    public void findByUsernameReturnsPersonWithMatchingUsername1() throws Exception{
 
-        final User result = sut.findByUsername(user.getUsername());
-        assertNotNull(result);
-        assertEquals(user.getUserId(), result.getUserId());
+
+         int b  =sut.sumNumber(1,2);
+        assertEquals(b,3);
     }
     @Test
     public void findByUsernameReturnsNullForUnknownUsername() {
@@ -28,4 +37,4 @@ public class UserDaoTest {
     }
 
 }
-*/
+

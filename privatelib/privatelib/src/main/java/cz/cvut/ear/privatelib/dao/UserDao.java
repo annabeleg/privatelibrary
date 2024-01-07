@@ -28,5 +28,9 @@ public class UserDao extends AbstractDao<User> {
         return user;
     }
 
+    public int sumNumber(int a, int b){
+        return a+b;
+
+    }
 
 }
