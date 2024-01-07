@@ -1,92 +1,128 @@
-# B6B36EAR - SEMESTER WORK - PRIVATE LIBRARY 
+GoogleDoc: https://docs.google.com/document/d/1nkPtpos8bq99AGOoiK3xQWGbcjk64ZMUxedieLWDzr8/edit?pli=1
+
+
+SRS Document for project “Private Library”
+
+Content
+Introduction
+1.1 Purpose of document
+1.2 Intended audience
+1.3 Project Scope
+Overall Description
+2.1 Product Perspective
+2.2 Project constraints
+2.3 User Class and characteristics
+3. UML Class Diagram
+
+
+Introduction
+
+1.1. Purpose of document
+The purpose of this document is to build an online Library system to manage books reservations to make it easier for library customers.
+
+1.2 Intended audience
+This project serves as a prototype for an online library reservation system designed for exclusive use within the institution. The project's utility extends to library staff managing reservations and library patrons who wish to reserve materials online.
+
+1.3 Project Scope
+Our primary goal is to create a web-based platform that empowers library patrons to easily search the library catalog, check item availability, make reservations, and manage their accounts from any location with an internet connection. We aim to provide library staff with a powerful tool to efficiently manage reservations and user accounts.
+
+2.   Overall Description
+
+2.1 Product Perspective
+A distributed library database system stores the following information:
+♦ Books and details of them, such as title, authors, genre, publication date, description and rating.
+♦ Availability status of items, indicating the number of copies available and those currently checked out.
+♦ User/Admin profiles: the system maintains customer profiles, recording details such as user identification codes and user names.
+♦ Reservation records: includes user details (userId), bookId, date of reservation, its own id, etc.
+♦ Loan records: once the reservation is confirmed, the user must come to pick up the book. After the user picks up the book, the librarian records it in the system and the time report starts. The loan includes: userId + taken books + due date, etc.
+
+2.2 Project constraints
+	The system won't:
+1) Allow unregistered users to make reservations, leave reviews and rate books.
+2) The user will not be able to delete a reservation already made by him. He also cannot edit it.
+
+2.3 User Class and characteristics
+The system will support two types of user privileges, User, and Admin. User will have access to user functions, and the Admin will have access to both user and management functions of Library.
+The User should be able to do the following functions:
+- reserve books
+- write comments and rate books
+- get notifications
+The Admin should be able to do the following functions:
+- approve/cancel reservations
+- add/remove books
 
 
 
-## Getting started
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
 
-## Add your files
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
 
-```
-cd existing_repo
-git remote add origin https://gitlab.fel.cvut.cz/belegann/b6b36ear-semester-work-private-library.git
-git branch -M main
-git push -uf origin main
-```
+Guide how to install and start program
+ - You need to install this project on your computer and just start it.
+ - For testing requests you need to open Postman and write url and sometimes some data and/or jwt token for authentification
+    - POST http://localhost:8080/users/register - register user - u can use these data
+    {
+        "username": "username",
+        "password": "password",
+        "email": "cvut@cvut.cz"
+    }
+    register admin - u need to have @admin.edu email to be an admin
 
-## Integrate with your tools
 
-- [ ] [Set up project integrations](https://gitlab.fel.cvut.cz/belegann/b6b36ear-semester-work-private-library/-/settings/integrations)
+    - POST http://localhost:8080/users/authenticate - login - request will give you token that later you will use to send request
+    - GET http://localhost:8080/users/adminping or http://localhost:8080/users/userping - pings for login user or admin
+    - http://localhost:8080/api/titles
+        - GET - get all titles
+        - GET /{id} - get title by id
+        - POST /create - create title
+        (send
+                  "nameOfBook": String,
+                  "descriptionOfBook": String,
+                  "publishier": String,
+                  "numbersOfItems": int,
+                  "numbersOfFreeItems": int,
+                  "publicationYear":  1000 < int < 2024,
+                  "genreId": (int),
+                  "authorIds": List<int> )
+        - DELETE /delete/{id} - delete title
+    - http://localhost:8080/api/authors
+        - GET - get all authors
+        - POST /{id}/titles - add title to author ("name" (String))
+        - POST /create - create an author
+        - DELETE /{authorId}/titles/{titleId} - delete title from author
+    - http://localhost:8080/api/genres
+        - GET - get all genres
+        - POST - create genre (send "nameOfGenre" (String) )
+        - POST /{genreId}/title/{titleId} - add title to genre
+        - DELETE {genreId}/title/{titleId} - delete title from genre
+        - GET /{genreId}/genres - get genre by id
+    - http://localhost:8080/api/cart
+        - POST /book_items - add book to cart ("name" (String))
+        - PUT //book_items - remove book from cart
+    - http://localhost:8080/api/reservations
+        - POST /create - create a reservation
+        - GET /{id} - get reservation by ID
+        - DELETE /{id} - delete reservation
+    - http://localhost:8080/api/loans
+        - POST /make/{id} - make a loan
+        - PUT /close/{id} - close a loan
+        - GET /{id} - get a loan
 
-## Collaborate with your team
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
 
-## Test and Deploy
+ 1) Vyzkoušeli jsme dto - je pohodlnějsí pro větší Entity.
+ 2) Taky web security -  Během vývoje jsme se věnovali zabezpečení webových služeb.
+ Využili jsme různé mechanismy, jako je autentizace a autorizace, aby se zajistilo,
+ že přístup k určitým zdrojům a funkcím je omezený a chráněný.
+ To zahrnovalo použití JWT (JSON Web Tokens) pro autentizaci uživatelů,
+ což nám poskytlo robustní způsob ověřování identity. Nemůžeme však říci, že to bylo snadné.
+ Přestože je na internetu spousta návodů, ne všechny nám pomohly.
+ 3) Pro jednoduchost a efektivitu jsme použili specializovanou utilitu pro ověření identity uživatele.
+ Tato utilita se ukázala jako velmi užitečná,
+ protože umožňovala snadný a rychlý způsob zjištění, který uživatel provádí konkrétní požadavek nebo akci v systému.
+ 4)  Při implementaci API jsme se naučili, jak správně navrhovat a strukturovat koncové body API tak,
+ aby byly srozumitelné a snadno použitelné pro vývojáře.
+ Představení různých metod (POST, GET, DELETE atd.)
+ pro různé operace nám umožnilo efektivně komunikovat s databází a poskytovat potřebné funkcionality uživatelům.
 
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
