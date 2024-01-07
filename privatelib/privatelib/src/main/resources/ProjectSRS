@@ -32,7 +32,7 @@ Our primary goal is to create a web-based platform that empowers library patrons
 A distributed library database system stores the following information:
 ♦ Books and details of them, such as title, authors, genre, publication date, description and rating.
 ♦ Availability status of items, indicating the number of copies available and those currently checked out.
-♦ User/Librarian profiles: the system maintains customer profiles, recording details such as user identification codes and user names.
+♦ User/Admin profiles: the system maintains customer profiles, recording details such as user identification codes and user names.
 ♦ Reservation records: includes user details (userId), bookId, date of reservation, its own id, etc.
 ♦ Loan records: once the reservation is confirmed, the user must come to pick up the book. After the user picks up the book, the librarian records it in the system and the time report starts. The loan includes: userId + taken books + due date, etc.
 
@@ -42,12 +42,12 @@ A distributed library database system stores the following information:
 2) The user will not be able to delete a reservation already made by him. He also cannot edit it.
 
 2.3 User Class and characteristics
-The system will support two types of user privileges, User, and Librarian. User will have access to user functions, and the Librarian will have access to both user and management functions of Library.
+The system will support two types of user privileges, User, and Admin. User will have access to user functions, and the Admin will have access to both user and management functions of Library.
 The User should be able to do the following functions:
 - reserve books
 - write comments and rate books
 - get notifications
-The Librarian should be able to do the following functions:
+The Admin should be able to do the following functions:
 - approve/cancel reservations
 - add/remove books
 
