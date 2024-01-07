@@ -44,7 +44,7 @@ public class User {
                     @JoinColumn(name = "ROLE_ID") })
     private Set<Role> roles;
 
-    @OneToMany(mappedBy = "user") //перепроверить скобки
+    @OneToMany(mappedBy = "user")
     private List<Review> reviews;
 
 

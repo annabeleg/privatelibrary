@@ -111,9 +111,18 @@ Guide how to install and start program
 
 
 
-
-
- Vyzkoušeli jsme dto - je pohodlnějsí pro větší Entity. Taky web security - напиши что то здесь.
- A taky pouzili jsme utilitu pro login Usera - je velmi jednoduché zjištění usera.
-
+ 1) Vyzkoušeli jsme dto - je pohodlnějsí pro větší Entity.
+ 2) Taky web security -  Během vývoje jsme se věnovali zabezpečení webových služeb.
+ Využili jsme různé mechanismy, jako je autentizace a autorizace, aby se zajistilo,
+ že přístup k určitým zdrojům a funkcím je omezený a chráněný.
+ To zahrnovalo použití JWT (JSON Web Tokens) pro autentizaci uživatelů,
+ což nám poskytlo robustní způsob ověřování identity. Nemůžeme však říci, že to bylo snadné.
+ Přestože je na internetu spousta návodů, ne všechny nám pomohly.
+ 3) Pro jednoduchost a efektivitu jsme použili specializovanou utilitu pro ověření identity uživatele.
+ Tato utilita se ukázala jako velmi užitečná,
+ protože umožňovala snadný a rychlý způsob zjištění, který uživatel provádí konkrétní požadavek nebo akci v systému.
+ 4)  Při implementaci API jsme se naučili, jak správně navrhovat a strukturovat koncové body API tak,
+ aby byly srozumitelné a snadno použitelné pro vývojáře.
+ Představení různých metod (POST, GET, DELETE atd.)
+ pro různé operace nám umožnilo efektivně komunikovat s databází a poskytovat potřebné funkcionality uživatelům.
 

@@ -60,6 +60,7 @@ public class Title { //main class of Books, represent certain book on the websit
     //**
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(name = "title_author")
+    @OrderBy("name ASC")
     private List<Author> authors;
 
     //** Genre connection
@@ -70,6 +71,7 @@ public class Title { //main class of Books, represent certain book on the websit
 
 
     @OneToMany(mappedBy = "title")
+    @OrderBy("rating DESC")
     private List<Review> reviews;
 
     private Boolean removed = false;
