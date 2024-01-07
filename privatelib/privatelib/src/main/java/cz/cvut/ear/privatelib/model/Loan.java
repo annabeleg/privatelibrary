@@ -5,6 +5,7 @@ import lombok.Setter;
 
 import javax.persistence.*;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 
@@ -26,7 +27,7 @@ public class Loan {
     private User customer;
 
     @Basic(optional = false)
-    private Date dueDate;
+    private LocalDateTime dueDate;
 
     private Boolean returned = false;
     private Boolean overDue = false;

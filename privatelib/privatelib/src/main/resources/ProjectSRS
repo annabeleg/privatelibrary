@@ -100,13 +100,17 @@ Guide how to install and start program
     - http://localhost:8080/api/cart
         - POST /book_items - add book to cart ("name" (String))
         - PUT //book_items - remove book from cart
-    Loan and REservation дописать
+    - http://localhost:8080/api/reservations
+        - POST /create - create a reservation
+        - GET /{id} - get reservation by ID
+        - DELETE /{id} - delete reservation
+    Loan  дописать
 
 
 
 
 
- Vyzkoušeli jsme dto - je pohodlnějsí pro větší Entity. Taky web security - напиши что то здесью.
+ Vyzkoušeli jsme dto - je pohodlnějsí pro větší Entity. Taky web security - напиши что то здесь.
  A taky pouzili jsme utilitu pro login Usera - je velmi jednoduché zjištění usera.
 
 

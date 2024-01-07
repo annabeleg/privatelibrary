@@ -9,10 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Date;
 
@@ -30,11 +28,20 @@ public class LoanController {
         this.reservationService = reservationService;
     }
 
-    @PostMapping(value = "/make")
-    public ResponseEntity<Void> makeLoan( @RequestBody Integer reservationId) {
-        Reservation reservation = reservationService.find(reservationId);
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping(value = "/make/{id}")
+    public ResponseEntity<Void> makeLoan(@PathVariable Integer id) {
+        Reservation reservation = reservationService.find(id);
         final Loan loan = loanService.makeLoan(reservation);
         final HttpHeaders headers = RestUtils.createLocationHeaderFromCurrentUri("/{id}", loan.getId());
         return new ResponseEntity<>(headers, HttpStatus.CREATED);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PutMapping(value = "/close/{id}")
+    public ResponseEntity<Void> closeLoan(@PathVariable Integer id) {
+        Loan loan = loanService.find(id);
+        loanService.closeLoan(loan);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 }
