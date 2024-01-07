@@ -34,18 +34,22 @@ public class ReservationController {
     // только юзер которьій сделал и админ
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public Reservation getReservation(@PathVariable Integer id) {
-        final Reservation order = reservationService.find(id);
-        if (order == null) {
+        final Reservation reservation = reservationService.find(id);
+        if (reservation == null) {
             //Нужен exception - пиздим или нет?
             throw new RuntimeException();
         }
-        return order;
+        return reservation;
     }
 
-//    @DeleteMapping(value = "/{id}/delete")
-//    public void deleteReservation(@PathVariable Integer id) {
-//        Reservation reservation = reservationService.find(id);
-//        reservationService.delete(reservation);
-//    }
+    @DeleteMapping(value = "/{id}/delete")
+    public void deleteReservation(@PathVariable Integer id) {
+        Reservation reservation = reservationService.find(id);
+        if (reservation == null) {
+            //Нужен exception - пиздим или нет?
+            throw new RuntimeException();
+        }
+        reservationService.delete(reservation);
+    }
 
 }

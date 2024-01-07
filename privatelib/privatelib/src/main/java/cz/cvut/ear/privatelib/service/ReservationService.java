@@ -50,13 +50,14 @@ public class ReservationService {
         return reservation;
     }
 
-//    @Transactional
-//    public void delete(Reservation reservation) {
-//        reservation.getItems().forEach(book -> {
-//            book.setReserved(false);
-//        });
-//        dao.remove(reservation);
-//    }
+    @Transactional
+    public void delete(Reservation reservation) {
+        reservation.getItems().forEach(book -> {
+            book.setReserved(false);
+        });
+        reservation.setItems(null);
+        dao.remove(reservation);
+    }
 
     @Transactional(readOnly = true)
     public Reservation find(Integer id) {
