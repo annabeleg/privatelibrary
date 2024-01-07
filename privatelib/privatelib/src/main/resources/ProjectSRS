@@ -104,7 +104,10 @@ Guide how to install and start program
         - POST /create - create a reservation
         - GET /{id} - get reservation by ID
         - DELETE /{id} - delete reservation
-    Loan  дописать
+    - http://localhost:8080/api/loans
+        - POST /make/{id} - make a loan
+        - PUT /close/{id} - close a loan
+        - GET /{id} - get a loan
 
 
 

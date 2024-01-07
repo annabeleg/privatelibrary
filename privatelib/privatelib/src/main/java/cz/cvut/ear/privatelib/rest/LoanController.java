@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Date;
 
@@ -43,5 +44,15 @@ public class LoanController {
         Loan loan = loanService.find(id);
         loanService.closeLoan(loan);
         return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping(value = "/{id}")
+    public Loan getLoan(@PathVariable Integer id) {
+        Loan loan = loanService.find(id);
+        if (loan == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Loan not found");
+        }
+        return loan;
     }
 }
