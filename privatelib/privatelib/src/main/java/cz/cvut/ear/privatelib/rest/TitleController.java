@@ -8,6 +8,7 @@ import cz.cvut.ear.privatelib.service.TitleService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -40,12 +41,9 @@ public class TitleController {
      * @param title book to add
      * @return
      */
-    //@PreAuthorize("hasRole('ADMIN')") расскоминтируем как проверим что работает без этого
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/create")
     public ResponseEntity<Title> createTitle(@RequestBody TitleDto title) {
-//        Title newTitle = title.getTitleFromDto();
-//        titleService.persist(newTitle);
-//        return ResponseEntity.ok(newTitle);
         Title createdTitle = titleService.persist(title);
 
         for(int i = 0; i < title.getNumbersOfItems(); i++) {
@@ -61,14 +59,14 @@ public class TitleController {
      * @param id id of book to remove
      * @return
      */
-    //@PreAuthorize("hasRole('ADMIN')") расскоминтируем как проверим что работает без этого
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("delete/{id}")
     public ResponseEntity<Void> removeTitleById(@PathVariable Integer id) {
         Title title = titleService.getEntityById(id);
         if (title == null) {
-            return ResponseEntity.notFound().build(); // Если книга не найдена, возвращаем 404
+            return ResponseEntity.notFound().build();
         }
-        titleService.remove(title); // Удаление книги
+        titleService.remove(title);
         return ResponseEntity.noContent().build();
     }
 

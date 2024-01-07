@@ -24,7 +24,7 @@ public class Reservation {
     private Boolean approvedByLibrarianBecauseItWasPhysicallyTaken = false;
 
     //**
-    @OneToMany(cascade = CascadeType.PERSIST, orphanRemoval = true)
+    @OneToMany(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "reservation_id")
     private List<Book> items;
 

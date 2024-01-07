@@ -21,7 +21,6 @@ public class Book {
 
     private Boolean reserved = false;
 
-    private Boolean physicallytaken = false;
     private Boolean loaned = false;
 
 
@@ -41,13 +40,6 @@ public class Book {
         this.reserved = reserved;
     }
 
-    public Boolean getPhysicallytaken() {
-        return physicallytaken;
-    }
-
-    public void setPhysicallytaken(Boolean physicallytaken) {
-        this.physicallytaken = physicallytaken;
-    }
 
     public Boolean getLoaned() {
         return loaned;

@@ -9,9 +9,5 @@ import lombok.Setter;
 public class BookDto {
     private Integer id;
 
-//    public Book getBookFromDto(){
-//        Book = new Book();
-//        Book.set
-//    }
 
 }

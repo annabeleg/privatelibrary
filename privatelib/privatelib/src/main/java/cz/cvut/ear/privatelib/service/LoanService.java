@@ -31,9 +31,7 @@ public class LoanService {
 
     @Transactional
     public Loan makeLoan(Reservation reservation) {
-//        String loginName = Utils.getCurrentUserLogin().get();
         User user  = reservation.getCustomer();
-//        User user = userDao.findByUsername(loginName);
         Loan loan = new Loan();
         loan.setCustomer(user);
 

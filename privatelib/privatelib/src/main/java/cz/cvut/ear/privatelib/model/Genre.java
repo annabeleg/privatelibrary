@@ -1,9 +1,14 @@
 package cz.cvut.ear.privatelib.model;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import javax.persistence.*;
 
 import java.util.List;
 
+@Getter
+@Setter
 @Entity
 public class Genre {
 
@@ -15,13 +20,6 @@ public class Genre {
     @Column(nullable = false)
     private String nameOfGenre;
 
-    public String getNameOfGenre() {
-        return nameOfGenre;
-    }
-
-    public void setNameOfGenre(String nameOfGenre) {
-        this.nameOfGenre = nameOfGenre;
-    }
 
 
 }

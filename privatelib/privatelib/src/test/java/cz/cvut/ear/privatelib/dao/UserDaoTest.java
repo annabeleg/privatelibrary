@@ -1,31 +1,44 @@
 package cz.cvut.ear.privatelib.dao;
 
-/*
+import cz.cvut.ear.privatelib.PrivateLibraryApplication;
+import cz.cvut.ear.privatelib.environment.Generator;
+import cz.cvut.ear.privatelib.model.User;
+import org.junit.Assert;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.test.context.junit4.SpringRunner;
+
+import java.util.Optional;
+
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.junit.Assert.assertEquals;
+
+@RunWith(SpringRunner.class)
+@ComponentScan(basePackageClasses = PrivateLibraryApplication.class)
 @DataJpaTest
-@ComponentScan(basePackageClasses = PrivateLibraryApplication.class, excludeFilters = {
-        @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = SystemInitializer.class)})
-@ActiveProfiles("test")
 public class UserDaoTest {
 
     @Autowired
-    private TestEntityManager em;
+    private TestEntityManager entityManager;
 
     @Autowired
-    private UserDao sut;
+    private UserDao userDao;
 
     @Test
-    public void findByUsernameReturnsPersonWithMatchingUsername() {
-        final User user = Generator.generateUser();
-        em.persist(user);
+    public void whenFindByUsername_thenReturnUser() {
+        User user = Generator.generateUser();
+        entityManager.persist(user);
+        entityManager.flush();
 
-        final User result = sut.findByUsername(user.getUsername());
-        assertNotNull(result);
-        assertEquals(user.getUserId(), result.getUserId());
+        User found = userDao.findByUsername(user.getUsername());
+
+        assertThat(found.getUsername())
+                .isEqualTo(user.getUsername());
     }
-    @Test
-    public void findByUsernameReturnsNullForUnknownUsername() {
-        assertNull(sut.findByUsername("unknownUsername"));
-    }
+
 
 }
-*/

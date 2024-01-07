@@ -88,7 +88,7 @@ Guide how to install and start program
         - DELETE /delete/{id} - delete title
     - http://localhost:8080/api/authors
         - GET - get all authors
-        - POST /{id}/titles - add title to author ("name" (Strinng))
+        - POST /{id}/titles - add title to author ("name" (String))
         - POST /create - create an author
         - DELETE /{authorId}/titles/{titleId} - delete title from author
     - http://localhost:8080/api/genres

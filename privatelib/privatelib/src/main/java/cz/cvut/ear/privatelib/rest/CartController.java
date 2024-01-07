@@ -22,7 +22,6 @@ public class CartController {
 
 
 
-    //пофиксить ошибку позже
     /**
      * Adds a certain book to cart
      * @param bookToAdd
@@ -33,12 +32,6 @@ public class CartController {
     public void addBook(@RequestBody BookDto bookToAdd) {
         cartService.addBook(bookToAdd);
     }
-    /* @PutMapping(value = "/book_items", consumes = MediaType.APPLICATION_JSON_VALUE)
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void addBook(@RequestBody Book bookToAdd) {
-        final Cart cart = userService.getCurrentUserCart();
-        cartService.addBook(cart, bookToAdd);
-    } */
 
 
     //пофиксить ошибку позже

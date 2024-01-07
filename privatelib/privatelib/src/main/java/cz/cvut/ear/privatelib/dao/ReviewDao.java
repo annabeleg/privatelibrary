@@ -33,9 +33,6 @@ public class ReviewDao extends AbstractDao<Review> {
                 .getResultList();
     }
 
-//    public List<Review> findAllReviews() {
-//        return manager.createQuery("SELECT r FROM Review r", Review.class)
-//                .getResultList();
-//    }
+
 
 }

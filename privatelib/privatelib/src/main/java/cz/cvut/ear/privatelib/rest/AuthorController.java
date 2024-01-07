@@ -24,7 +24,7 @@ public class AuthorController {
         this.titleService = titleService;
     }
 
-    @GetMapping//тут че в скобках написать
+    @GetMapping
     public List<Author> getAuthors() {
         return authorService.findAll();
     }
@@ -36,8 +36,7 @@ public class AuthorController {
         return ResponseEntity.ok().build();
     }
 
-    //нужно ли вообще нам єти функции????? теперь
-    // просто когда добавляешь книгу то сразу єта таблица заполняеться
+
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/{authorId}/titles/{titleId}")
     public ResponseEntity<Void> addTitleToAuthor(@PathVariable Integer authorId, @PathVariable Integer titleId) {
@@ -52,9 +51,6 @@ public class AuthorController {
     public ResponseEntity<Void> removeTitleFromAuthor(@PathVariable Integer authorId, @PathVariable Integer titleId) {
         final Author author = authorService.getAuthorById(authorId);
         final Title titleToRemove = titleService.getEntityById(titleId);
-        /* if (titleToRemove == null) {
-            throw NotFoundException;
-        } */
         authorService.removeAuthorFromTitle(author, titleToRemove);
         return ResponseEntity.ok().build();
     }

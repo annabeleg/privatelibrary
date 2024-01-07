@@ -38,7 +38,6 @@ public class CartService {
 
     /**
      * Adds a certain book to cart
-//     * @param cart Target cart
      * @param book Book to add to reservation cart
      */
     @Transactional
@@ -61,21 +60,16 @@ public class CartService {
         cart.setBook(book1);
         Cart existingCart = dao.findByOwnerAndBook(user,book1);
         if (existingCart != null) {
-            // Handle the scenario where the user already has a book in the cart
-            // Options: throw an exception, replace the book, etc.
             throw new RuntimeException("User already has a book in the cart");
         }
         dao.persist(cart);
-//        cart.addBookToReservationCart(book1);
 
-        //update book amount in cart
         final Title title = book1.getTitle();
         if(title.getNumberOfFreeItems()!= null && title.getNumberOfFreeItems() < 1) {
-            throw new RuntimeException(); //здесь другая ошибка должна быть, надо сменить потом
+            throw new RuntimeException();
         }
         title.setNumberOfFreeItems(title.getNumberOfFreeItems() - 1);
         titleDao.update(title);
-        //*************************
         dao.update(cart);
     }
 
@@ -93,8 +87,6 @@ public class CartService {
         Cart cart = dao.findByOwnerAndBook(user, book1);
         dao.remove(cart);
 
-//        cart.removeBookFromReservationCart(book1);
-        //update book amount in cart
         final Title title = book1.getTitle();
         title.setNumberOfFreeItems(title.getNumberOfFreeItems() + 1);
         titleDao.update(title);

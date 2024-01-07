@@ -29,7 +29,7 @@ public class ReservationService {
         this.userDao = userDao;
     }
 
-    //доделать
+
     @Transactional
     public Reservation create() {
         String loginName = Utils.getCurrentUserLogin().get();

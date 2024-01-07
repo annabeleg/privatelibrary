@@ -92,22 +92,9 @@ public class UserService implements UserDetailsService {
         return userDao.update(existingUser);
     }
 
-    //ДО ОБНОВЛЕНИЯ:::::::::::::::::::::::::::: ВОЗМОЖНО УБРАТЬ ПРИДЕТСЯ
-    /**
-     * Save user in database
-//     * @param user
-     */
 
-//    private void createCart(User user) {
-//        final Cart cart = new Cart();
-//        user.setCart(cart);
-//        cart.setOwner(user);
-//    }
 
-    @Transactional(readOnly = true)
-    public boolean exists(String username) {
-        return userDao.findByUsername(username) != null;
-    }
+
 
 
 

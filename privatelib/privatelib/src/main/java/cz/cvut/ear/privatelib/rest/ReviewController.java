@@ -55,7 +55,6 @@ public class ReviewController {
     @PostMapping("/create")
     public ResponseEntity<Review> createReview(@PathVariable Integer userId, @RequestBody ReviewDto reviewDto) {
 
-        // Verify that the user is authenticated
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !authentication.isAuthenticated()) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User must be authenticated to create a review");
